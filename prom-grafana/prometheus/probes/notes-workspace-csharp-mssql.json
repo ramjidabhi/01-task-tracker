@@ -1,0 +1,11 @@
+[
+  {
+    "targets": [
+      "http://host.docker.internal:5008/api/health"
+    ],
+    "labels": {
+      "app": "notes-workspace-csharp-mssql",
+      "job": "notes-workspace-csharp-mssql"
+    }
+  }
+]

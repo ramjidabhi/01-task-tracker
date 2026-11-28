@@ -1,0 +1,11 @@
+[
+  {
+    "targets": [
+      "http://host.docker.internal:8000/api/health"
+    ],
+    "labels": {
+      "app": "expense-tracker-python-sqlite",
+      "job": "expense-tracker-python-sqlite"
+    }
+  }
+]

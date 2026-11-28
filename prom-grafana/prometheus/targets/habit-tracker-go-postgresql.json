@@ -1,0 +1,13 @@
+[
+  {
+    "targets": [
+      "host.docker.internal:5003"
+    ],
+    "labels": {
+      "app": "habit-tracker-go-postgresql",
+      "job": "habit-tracker-go-postgresql",
+      "language": "go",
+      "database": "postgresql"
+    }
+  }
+]

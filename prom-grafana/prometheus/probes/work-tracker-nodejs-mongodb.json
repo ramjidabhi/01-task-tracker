@@ -1,0 +1,11 @@
+[
+  {
+    "targets": [
+      "http://host.docker.internal:5002/api/health"
+    ],
+    "labels": {
+      "app": "work-tracker-nodejs-mongodb",
+      "job": "work-tracker-nodejs-mongodb"
+    }
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "targets": [
+      "host.docker.internal:8000"
+    ],
+    "labels": {
+      "app": "expense-tracker-python-sqlite",
+      "job": "expense-tracker-python-sqlite",
+      "language": "python",
+      "database": "sqlite"
+    }
+  }
+]

@@ -1,0 +1,141 @@
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+rule_files:
+  - 'alert_rules.yml'
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ['alertmanager:9093']
+
+scrape_configs:
+  # Internal Metrics
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'cadvisor'
+    static_configs:
+      - targets: ['cadvisor:8080']
+
+  # 01 - Expense Tracker (Python / Flask / SQLite)
+  - job_name: 'expense-tracker'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['host.docker.internal:8000']
+        labels:
+          app: 'expense-tracker-python-sqlite'
+          language: 'python'
+          database: 'sqlite'
+
+  # 02 - Work Tracker (Node.js / Express / MongoDB)
+  - job_name: 'work-tracker-nodejs-mongodb'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['host.docker.internal:5002']
+        labels:
+          app: 'work-tracker-nodejs-mongodb'
+          language: 'node.js'
+          database: 'mongodb'
+
+  # 03 - Habit Tracker (Go / PostgreSQL)
+  - job_name: 'habit-tracker-go-postgresql'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['host.docker.internal:5003']
+        labels:
+          app: 'habit-tracker-go-postgresql'
+          language: 'go'
+          database: 'postgresql'
+
+  # 04 - Inventory Tracker (Java / Spring Boot / MySQL)
+  - job_name: 'inventory-tracker-java-mysql'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['host.docker.internal:5004']
+        labels:
+          app: 'inventory-tracker-java-mysql'
+          language: 'java'
+          database: 'mysql'
+
+  # 05 - Link Vault (Rust / Actix / Redis)
+  - job_name: 'link-vault-rust-redis'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['host.docker.internal:5005']
+        labels:
+          app: 'link-vault-rust-redis'
+          language: 'rust'
+          database: 'redis'
+
+  # 06 - Contact CRM (PHP / MariaDB)
+  - job_name: 'contact-crm-php-mariadb'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['host.docker.internal:5006']
+        labels:
+          app: 'contact-crm-php-mariadb'
+          language: 'php'
+          database: 'mariadb'
+
+  # 07 - Notes Workspace (C# .NET / MSSQL)
+  - job_name: 'notes-workspace-csharp-mssql'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['host.docker.internal:5007']
+        labels:
+          app: 'notes-workspace-csharp-mssql'
+          language: 'c#'
+          database: 'mssql'
+
+  # 08 - Fitness Log (Ruby / Cassandra)
+  - job_name: 'fitness-log-ruby-cassandra'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['host.docker.internal:5008']
+        labels:
+          app: 'fitness-log-ruby-cassandra'
+          language: 'ruby'
+          database: 'cassandra'
+
+  # 09 - Incident Monitor (TypeScript / DynamoDB)
+  - job_name: 'incident-monitor-typescript-dynamodb'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['host.docker.internal:5009']
+        labels:
+          app: 'incident-monitor-typescript-dynamodb'
+          language: 'typescript'
+          database: 'dynamodb'
+
+  # 10 - Recipe Graph (Kotlin / Neo4j)
+  - job_name: 'recipe-graph-kotlin-neo4j'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['host.docker.internal:5010']
+        labels:
+          app: 'recipe-graph-kotlin-neo4j'
+          language: 'kotlin'
+          database: 'neo4j'
+
+  # StudentRecord (Python / SQLite)
+  - job_name: 'studentrecord-app'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['host.docker.internal:5000']
+        labels:
+          app: 'studentrecord-app'
+          language: 'python'
+          database: 'sqlite'
+
+  # Demo Game (Python / SQLite)
+  - job_name: 'cyber-viper-app'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['host.docker.internal:8001']
+        labels:
+          app: 'demo_game'
+          language: 'python'
+          database: 'sqlite'

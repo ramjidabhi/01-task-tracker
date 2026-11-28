@@ -1,0 +1,11 @@
+[
+  {
+    "targets": [
+      "http://host.docker.internal:8087/api/health"
+    ],
+    "labels": {
+      "app": "recipe-graph-kotlin-neo4j",
+      "job": "recipe-graph-kotlin-neo4j"
+    }
+  }
+]

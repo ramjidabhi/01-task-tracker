@@ -1,0 +1,11 @@
+[
+  {
+    "targets": [
+      "http://host.docker.internal:5002/api/health"
+    ],
+    "labels": {
+      "app": "task-tracker",
+      "job": "task-tracker"
+    }
+  }
+]

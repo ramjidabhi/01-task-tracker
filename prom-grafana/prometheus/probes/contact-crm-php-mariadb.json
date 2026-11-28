@@ -1,0 +1,11 @@
+[
+  {
+    "targets": [
+      "http://host.docker.internal:5007/api/health"
+    ],
+    "labels": {
+      "app": "contact-crm-php-mariadb",
+      "job": "contact-crm-php-mariadb"
+    }
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "targets": [
+      "http://host.docker.internal:8084/api/products"
+    ],
+    "labels": {
+      "app": "inventory-tracker-java-mysql",
+      "job": "inventory-tracker-java-mysql"
+    }
+  }
+]

@@ -1,0 +1,532 @@
+﻿# Universal Project Audit
+
+- Root: `D:\devops\20projects\01-task-tracker`
+- Generated: 2026-11-26 10:49:38
+- Files scanned: 40
+- Detected languages: Python
+- Port candidates: 80, 3000, 3306, 5000, 5002, 5432, 6379, 8000, 8001, 8080, 8084, 8099, 9090, 9093, 9115, 27017
+
+## Build manifests
+- requirements.txt
+- prom-grafana\docker-compose.yml
+- prom-grafana\requirements.txt
+
+## Database / framework hints
+- .env:2 HOST_PORT=5002
+- .env.example:2 HOST_PORT=5002
+- main.py:1 from fastapi import FastAPI, HTTPException
+- main.py:2 from fastapi.staticfiles import StaticFiles
+- main.py:3 from fastapi.responses import FileResponse
+- main.py:6 import sqlite3
+- main.py:9 app = FastAPI(title="Task Tracker API")
+- main.py:15 conn = sqlite3.connect(DB_PATH)
+- main.py:48 conn = sqlite3.connect(DB_PATH)
+- main.py:49 conn.row_factory = sqlite3.Row
+- README.md:5 - **Stack**: Python 3.11 (FastAPI + Uvicorn)
+- README.md:13 uvicorn main:app --host 0.0.0.0 --port 8001
+- README.md:24 EXPOSE 8001
+- README.md:25 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8001"]
+- requirements.docker.txt:1 fastapi==0.115.0
+- requirements.docker.txt:2 uvicorn==0.31.0
+- requirements.txt:1 fastapi==0.115.0
+- requirements.txt:2 uvicorn==0.31.0
+- universal_docker.py:11 - Python: 3.10 - 3.13 (Multi-stage builder -> slim runtime, FastAPI/Gunicorn/Django/Flask/Streamlit/Generic)
+- universal_docker.py:12 - Node.js: 20, 22, 24 (Active LTS, Next.js Standalone/Standard, NestJS, Vite, Express, SPA)
+- universal_docker.py:13 - .NET: 6.0 - 9.0 (ASP.NET Core, Web API, Razor Pages, dynamic assembly discovery)
+- universal_docker.py:15 - Go: 1.21 - 1.24 (CGO auto-detection + libsqlite3-0 runtime installation)
+- universal_docker.py:18 - Ruby: 3.2, 3.3 (Multi-stage builder -> slim runtime, Rails, Sinatra, Puma, Bundler)
+- universal_docker.py:22 - PostgreSQL: 16-alpine (DATABASE_URL, PG* and DB_* environment suites, pg_isready healthcheck)
+- universal_docker.py:23 - MySQL / MariaDB: 11.4 (DATABASE_URL, MYSQL_* and DB_* suites, schema auto-mount, lower-case-table-names=1)
+- universal_docker.py:24 - MongoDB: 7-jammy (Dual MONGO_URI and MONGODB_URI, unauthenticated localhost admin ping)
+- universal_docker.py:65 "__pycache__", "dist", "build", ".idea", ".vscode", ".next", ".nuxt",
+- universal_docker.py:120 def _sanitize_db_name(name: str) -> str:
+- universal_docker.py:167 s.bind(("0.0.0.0", port))
+- universal_docker.py:176 target_port = 8080
+- universal_docker.py:178 if target_port == 80:
+- universal_docker.py:191 s.bind(("", 0))
+- universal_docker.py:219 meta.update(stack="android", port=None, entry="gradlew")
+- universal_docker.py:223 meta.update(stack="dotnet", port=_detect_port(files, 8080), entry="Program.cs")
+- universal_docker.py:233 if "Microsoft.NET.Sdk.Web" in c_text:
+- universal_docker.py:249 if "<OutputType>Exe</OutputType>" in c_text and "Microsoft.NET.Sdk.Web" not in c_text:
+- universal_docker.py:297 spa_configs = {"vite.config.js", "vite.config.ts", "angular.json", "vue.config.js", "svelte.config.js"}
+- universal_docker.py:346 native_pkgs = {"psycopg2", "pillow", "cryptography", "pandas", "numpy", "cffi", "lxml", "scipy", "mysqlclient", "xgboost", "scikit-learn", "opencv-python", "opencv-python-headless", "torch", "lightgbm"}
+- universal_docker.py:365 if re.search(r"=\s*(?:fastapi\.)?FastAPI\(", txt) or re.search(r"=\s*(?:flask\.)?Flask\(", txt):
+- universal_docker.py:378 meta["framework"] = "django"
+- universal_docker.py:379 meta["django_wsgi"] = _detect_django_wsgi(files, target_dir)
+- universal_docker.py:382 if meta["framework"] == "flask":
+- universal_docker.py:383 meta["flask_app"] = _detect_flask_app(meta["entry"], files, target_dir)
+- universal_docker.py:392 needs_cgo = bool(re.search(r"(go-sqlite3|mattn/go-sqlite3)", go_text, re.I))
+- universal_docker.py:398 meta.update(stack="go", port=_detect_port(files, 8080), entry=_detect_go_entry(rel),
+- universal_docker.py:403 meta.update(stack="rust", port=_detect_port(files, 8080), entry=_detect_rust_bin())
+- universal_docker.py:426 if "spring-boot" in txt:
+- universal_docker.py:433 if "org.springframework.boot" in txt:
+- universal_docker.py:436 port=_detect_port(files, 8080), entry=entry)
+- universal_docker.py:440 meta.update(stack="php", port=_detect_port(files, 80), entry="index.php",
+- universal_docker.py:445 meta.update(stack="ruby", port=_detect_port(files, 3000), entry="config.ru" if "config.ru" in names else "app.rb")
+- universal_docker.py:449 meta.update(stack="static", port=80, entry="index.html")
+- universal_docker.py:457 meta["databases"], meta["db_name"], meta["db_init_sql"], meta["sqlite_file"] = _detect_databases_accurately(files, names)
+- universal_docker.py:495 if any(k in pkg_txt for k in ["express", "fastify", "koa", "nest", "mongoose", "pg", "typeorm"]):
+- universal_docker.py:506 if any((d / f).exists() for f in ["vite.config.ts", "vite.config.js", "next.config.js", "index.html"]):
+- universal_docker.py:520 meta["db_name"] = b_meta.get("db_name", PROJECT_NAME)
+- universal_docker.py:556 "django_wsgi": None, "flask_app": None,
+- universal_docker.py:561 "databases": [], "db_name": "app_db", "db_init_sql": None, "sqlite_file": None
+- universal_docker.py:612 # Django version compatibility detection
+- universal_docker.py:613 dm = re.search(r'^\s*django\s*([=><~^!]+)\s*([0-9]+)(?:\.([0-9]+))?', req_text, re.M | re.I)
+- universal_docker.py:639 def _detect_django_wsgi(files, target_dir: Path = None) -> str:
+- universal_docker.py:658 def _detect_flask_app(entry_name: str, files, target_dir: Path = None) -> str:
+- universal_docker.py:664 m = re.search(r"^\s*([a-zA-Z0-9_]+)\s*=\s*(?:flask\.)?Flask\(", txt, re.M)
+- universal_docker.py:678 if re.search(r'^\s*(?:import\s+django|from\s+django\s+import)', text, re.M) or "DJANGO_SETTINGS_MODULE" in text:
+- universal_docker.py:679 return "django"
+- universal_docker.py:680 if re.search(r'^\s*(?:import\s+fastapi|from\s+fastapi\s+import)', text, re.M):
+- universal_docker.py:681 return "fastapi"
+- universal_docker.py:682 if re.search(r'^\s*(?:import\s+flask|from\s+flask\s+import)', text, re.M):
+- universal_docker.py:683 return "flask"
+- universal_docker.py:696 if re.search(r'^(fastapi|uvicorn)\b', req_text, re.M | re.I):
+- universal_docker.py:697 return "fastapi"
+- universal_docker.py:698 if re.search(r'^(flask)\b', req_text, re.M | re.I):
+- universal_docker.py:699 return "flask"
+- universal_docker.py:700 if re.search(r'^(django)\b', req_text, re.M | re.I):
+- universal_docker.py:701 return "django"
+- universal_docker.py:708 if re.search(r'^\s*(?:import\s+fastapi|from\s+fastapi\s+import)', f_txt, re.M):
+- universal_docker.py:709 return "fastapi"
+- universal_docker.py:710 if re.search(r'^\s*(?:import\s+flask|from\s+flask\s+import)', f_txt, re.M):
+- universal_docker.py:711 return "flask"
+- universal_docker.py:712 if re.search(r'^\s*(?:import\s+django|from\s+django\s+import)', f_txt, re.M):
+- universal_docker.py:713 return "django"
+- universal_docker.py:781 raw_db_name = None
+- universal_docker.py:825 if m_db and not raw_db_name:
+- universal_docker.py:826 raw_db_name = m_db.group(1)
+- universal_docker.py:830 m_pg = re.search(r"(?:DATABASE_URL|POSTGRES_URL)\s*=\s*['\"]?postgres(?:ql)?://[^/]+/([a-zA-Z0-9_-]+)", env_text, re.I)
+- universal_docker.py:833 if not raw_db_name:
+- universal_docker.py:834 raw_db_name = m_pg.group(1)
+- universal_docker.py:835 m_my = re.search(r"(?:DATABASE_URL|MYSQL_URL)\s*=\s*['\"]?mysql://[^/]+/([a-zA-Z0-9_-]+)", env_text, re.I)
+- universal_docker.py:838 if not raw_db_name:
+- universal_docker.py:839 raw_db_name = m_my.group(1)
+- universal_docker.py:840 m_mg = re.search(r"(?:MONGODB_URI|MONGO_URI)\s*=\s*['\"]?mongodb(?:\+srv)?://[^/]+/([a-zA-Z0-9_-]+)", env_text, re.I)
+- universal_docker.py:843 if not raw_db_name:
+- universal_docker.py:844 raw_db_name = m_mg.group(1)
+- universal_docker.py:845 if not raw_db_name:
+- universal_docker.py:846 m_named = re.search(r"^\s*(?:POSTGRES_DB|MYSQL_DATABASE|MARIADB_DATABASE|DB_NAME)\s*=\s*['\"]?([a-zA-Z0-9_-]+)", env_text, re.M | re.I)
+- universal_docker.py:848 raw_db_name = m_named.group(1)
+- universal_docker.py:853 if re.search(r"(psycopg2|psycopg|asyncpg|npgsql|postgresql|jdbc:postgresql|pg_dump|\"pg\"|\"postgres\"|tokio-postgres|jackc/pgx|lib/pq)", manifests, re.I):
+- universal_docker.py:857 if re.search(r"(mysqlclient|pymysql|mariadb|mysql2|jdbc:mysql|go-sql-driver/mysql|pomelo|mysqlconnector|mysql\.data|port=3306)", manifests, re.I):
+- universal_docker.py:861 if re.search(r"(pymongo|motor|mongoose|mongodb\.driver|mongo-driver|spring-boot-starter-data-mongodb)", manifests, re.I):
+- universal_docker.py:865 if re.search(r"(redis|ioredis|go-redis|spring-boot-starter-data-redis|predis|stackexchange\.redis)", manifests, re.I):
+- universal_docker.py:870 if f.suffix in {".db", ".sqlite", ".sqlite3"}:
+- universal_docker.py:878 if not sqlite_file and (re.search(r"(import\s+sqlite3|sqlite3|better-sqlite3|microsoft\.entityframeworkcore\.sqlite)", manifests)):
+- universal_docker.py:916 if m_db and not raw_db_name:
+- universal_docker.py:917 raw_db_name = m_db.group(1)
+- universal_docker.py:921 if not raw_db_name and not is_generic:
+- universal_docker.py:922 raw_db_name = f.stem
+- universal_docker.py:936 if not raw_db_name:
+- universal_docker.py:945 m_db = re.search(r"define\s*\(\s*['\"]DB_NAME['\"]\s*,\s*['\"]([a-zA-Z0-9_-]+)['\"]", php_text, re.I)
+- universal_docker.py:947 raw_db_name = m_db.group(1)
+- universal_docker.py:951 if f.suffix == ".py" and not raw_db_name:
+- universal_docker.py:957 raw_db_name = m_db.group(1)
+- universal_docker.py:961 if f.suffix in {".js", ".ts"} and not raw_db_name:
+- universal_docker.py:965 raw_db_name = m_db.group(1)
+- universal_docker.py:967 final_db_name = _sanitize_db_name(raw_db_name if raw_db_name else PROJECT_NAME)
+- universal_docker.py:968 return sorted(dbs), final_db_name, db_init_sql, sqlite_file
+- universal_docker.py:980 db_name = meta.get("db_name", "app_db")
+- universal_docker.py:990 if "getenv('DB_HOST')" in content or 'getenv("DB_HOST")' in content:
+- universal_docker.py:999 orig_db = m_mysqli.group(4) or db_name
+- universal_docker.py:1006 f"$db_host = getenv('DB_HOST') ?: (getenv('MYSQL_HOST') ?: 'localhost');\n"
+- universal_docker.py:1009 f"$db_name = getenv('DB_NAME') ?: (getenv('MYSQL_DATABASE') ?: '{orig_db}');\n"
+- universal_docker.py:1010 f"$db_port = (int)(getenv('DB_PORT') ?: (getenv('MYSQL_PORT') ?: 3306));\n"
+- universal_docker.py:1011 f"${var_name} = new mysqli($db_host, $db_user, $db_pass, $db_name, $db_port)"
+- universal_docker.py:1141 legacy_expose = ""
+- universal_docker.py:1143 legacy_expose = f"EXPOSE {p}\n"
+- universal_docker.py:1144 legacy_cmd = f'CMD ["sh", "-c", "if command -v xsp4 >/dev/null 2>&1; then exec xsp4 --port {p} --nonstop; else echo \'Legacy ASP.NET Web App build complete\'; sleep infinity; fi"]'
+- universal_docker.py:1161 expose_line = f"EXPOSE {p}\n" if not is_console else ""
+- universal_docker.py:1162 env_port = f"ENV PORT={p} \\\n    ASPNETCORE_HTTP_PORTS={p} \\\n    ASPNETCORE_URLS=http://+:{p}\n" if not is_console else ""
+- universal_docker.py:1210 f"RUN printf 'const port = process.argv[2] || {p};\\n"
+- universal_docker.py:1241 {probe_js}ENV NODE_ENV=production HOST=0.0.0.0 PORT={p}
+- universal_docker.py:1243 EXPOSE {p}
+- universal_docker.py:1264 {probe_js}ENV NODE_ENV=production HOST=0.0.0.0 PORT={p}
+- universal_docker.py:1266 EXPOSE {p}
+- universal_docker.py:1312 EXPOSE 80
+- universal_docker.py:1405 if fw == "fastapi":
+- universal_docker.py:1407 if not re.search(r"\b(fastapi)\b", req_content, re.I):
+- universal_docker.py:1408 extra.append("fastapi")
+- universal_docker.py:1409 if not re.search(r"\b(uvicorn)\b", req_content, re.I):
+- universal_docker.py:1410 extra.append("uvicorn")
+- universal_docker.py:1412 probe = _fastapi_probe_snippet(entry)
+- universal_docker.py:1414 elif fw == "django":
+- universal_docker.py:1416 if not re.search(r"\bdjango\b", req_content, re.I):
+- universal_docker.py:1417 extra.append("django")
+- universal_docker.py:1418 if not re.search(r"\bgunicorn\b", req_content, re.I):
+- universal_docker.py:1419 extra.append("gunicorn")
+- universal_docker.py:1421 wsgi_target = meta.get("django_wsgi") or f"{PROJECT_NAME}.wsgi:application"
+- universal_docker.py:1422 cmd = f'["gunicorn", "--bind", "0.0.0.0:{p}", "--workers", "3", "{wsgi_target}"]'
+- universal_docker.py:1423 elif fw == "flask":
+- universal_docker.py:1425 if not re.search(r"\bflask\b", req_content, re.I):
+- universal_docker.py:1426 extra.append("flask")
+- universal_docker.py:1427 if not re.search(r"\bgunicorn\b", req_content, re.I):
+- universal_docker.py:1428 extra.append("gunicorn")
+- universal_docker.py:1430 flask_app = meta.get("flask_app") or "app:app"
+- universal_docker.py:1431 cmd = f'["gunicorn", "--bind", "0.0.0.0:{p}", "--workers", "3", "{flask_app}"]'
+- universal_docker.py:1434 cmd = f'["streamlit", "run", "{entry}", "--server.port={p}", "--server.address=0.0.0.0"]'
+- universal_docker.py:1443 f"port = sys.argv[1] if len(sys.argv) > 1 else \"{p}\"\\n"
+- universal_docker.py:1456 db_name = Path(sqlite_file).name if sqlite_file else "app.db"
+- universal_docker.py:1459 f"if [ -f {db_name} ]; then cp -n {db_name} /app/data/ 2>/dev/null || true; "
+- universal_docker.py:1460 f"ln -sf /app/data/{db_name} /app/{db_name} 2>/dev/null || true; fi\n"
+- universal_docker.py:1476 PORT={p}
+- universal_docker.py:1481 EXPOSE {p}
+- universal_docker.py:1486 def _fastapi_probe_snippet(entry=None):
+- universal_docker.py:1503 env_mod = os.environ.get("UVICORN_MODULE")
+- universal_docker.py:1530 print("[_universal_start] No FastAPI/Starlette app found. Set UVICORN_MODULE=<mod>:<var>", file=sys.stderr)
+- universal_docker.py:1533 os.execvp(sys.executable, [sys.executable, "-m", "uvicorn", found, "--host", os.environ.get("HOST", "0.0.0.0"), "--port", str(os.environ.get("PORT", "8000"))])
+- universal_docker.py:1564 db_name = Path(meta.get("sqlite_file") or "app.db").name
+- universal_docker.py:1567 f"if [ -f {db_name} ]; then cp -n {db_name} /app/data/ 2>/dev/null || true; "
+- universal_docker.py:1568 f"ln -sf /app/data/{db_name} /app/{db_name} 2>/dev/null || true; fi && "
+- universal_docker.py:1587 EXPOSE {p}
+- universal_docker.py:1608 EXPOSE {p}
+- universal_docker.py:1624 EXPOSE {p}
+- universal_docker.py:1638 RUN apt-get update && apt-get install -y --no-install-recommends build-essential gcc libc6-dev libsqlite3-dev && rm -rf /var/lib/apt/lists/*
+- universal_docker.py:1645 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libsqlite3-0 curl && rm -rf /var/lib/apt/lists/*
+- universal_docker.py:1650 EXPOSE {p}
+- universal_docker.py:1668 EXPOSE {p}
+- universal_docker.py:1690 EXPOSE {p}
+- universal_docker.py:1723 EXPOSE {p}
+- universal_docker.py:1745 EXPOSE {p}
+- universal_docker.py:1756 EXPOSE {p}
+- universal_docker.py:1817 .nuxt
+- universal_docker.py:1852 b_port = meta.get("backend_port", 5000) or 5000
+- universal_docker.py:1853 f_port = meta.get("port", 80) or 80
+- universal_docker.py:1855 db_name = meta.get("db_name", PROJECT_NAME)
+- universal_docker.py:1856 b_env_lines = [f"      - PORT={b_port}", "      - HOST=0.0.0.0"]
+- universal_docker.py:1972 - PORT={f_port}
+- universal_docker.py:1974 - VITE_API_URL=http://localhost:${{BACKEND_PORT:-{b_port}}}
+- universal_docker.py:2011 port = meta.get("port")
+- universal_docker.py:2012 env_lines = [f"      - PORT={port}", "      - HOST=0.0.0.0"] if port is not None else ["      - HOST=0.0.0.0"]
+- universal_docker.py:2013 db_name = meta.get("db_name", "app_db")
+- universal_docker.py:2021 env_lines.append(f"      - ConnectionStrings__DefaultConnection=server=db_mariadb;port=3306;database={db_name};user=app_user;password=${{MARIADB_PASSWORD}}")
+- universal_docker.py:2023 env_lines.append(f"      - ConnectionStrings__DefaultConnection=Host=db_postgres;Port=5432;Database={db_name};Username=app_user;Password=${{POSTGRES_PASSWORD}}")
+- universal_docker.py:2027 env_lines.append(f"      - SPRING_DATASOURCE_URL=jdbc:postgresql://db_postgres:5432/{db_name}")
+- universal_docker.py:2031 env_lines.append(f"      - SPRING_DATASOURCE_URL=jdbc:mariadb://db_mariadb:3306/{db_name}")
+- universal_docker.py:2035 elif meta["stack"] == "python" and meta.get("framework") == "django":
+- universal_docker.py:2037 env_lines.append(f"      - POSTGRES_DB={db_name}")
+- universal_docker.py:2041 env_lines.append("      - POSTGRES_PORT=5432")
+- universal_docker.py:2050 env_lines.append(f"      - DATABASE_URL=sqlite:////app/data/{sqlite_name}")
+- universal_docker.py:2176 db_name = meta.get("db_name", "app_db")
+- universal_docker.py:2189 POSTGRES_DB: {db_name}
+- universal_docker.py:2195 test: ["CMD-SHELL", "pg_isready -U app_user -d {db_name}"]
+- universal_docker.py:2202 "      - DB_HOST=db_postgres",
+- universal_docker.py:2203 "      - DB_PORT=5432",
+- universal_docker.py:2205 "      - PGPORT=5432",
+- universal_docker.py:2208 f"      - PGDATABASE={db_name}",
+- universal_docker.py:2209 f"      - DB_NAME={db_name}",
+- universal_docker.py:2212 f"      - DATABASE_URL=postgresql://app_user:${{POSTGRES_PASSWORD}}@db_postgres:5432/{db_name}",
+- universal_docker.py:2213 f"      - ConnectionStrings__DefaultConnection=Host=db_postgres;Port=5432;Database={db_name};Username=app_user;Password=${{POSTGRES_PASSWORD}};",
+- universal_docker.py:2214 f"      - ConnectionStrings__AppDbContext=Host=db_postgres;Port=5432;Database={db_name};Username=app_user;Password=${{POSTGRES_PASSWORD}};",
+- universal_docker.py:2215 f"      - ConnectionStrings__ApplicationDbContext=Host=db_postgres;Port=5432;Database={db_name};Username=app_user;Password=${{POSTGRES_PASSWORD}};",
+- universal_docker.py:2223 db_name = meta.get("db_name", "app_db")
+- universal_docker.py:2239 MARIADB_DATABASE: {db_name}
+- universal_docker.py:2253 "      - MYSQL_PORT=3306",
+- universal_docker.py:2254 "      - DB_HOST=db_mariadb",
+- universal_docker.py:2255 "      - DB_PORT=3306",
+- universal_docker.py:2256 f"      - MYSQL_DATABASE={db_name}",
+- universal_docker.py:2257 f"      - DB_NAME={db_name}",
+- universal_docker.py:2262 f"      - DATABASE_URL=mysql://app_user:${{MARIADB_PASSWORD}}@db_mariadb:3306/{db_name}",
+- universal_docker.py:2263 f"      - ConnectionStrings__DefaultConnection=Server=db_mariadb;Port=3306;Database={db_name};User=app_user;Password=${{MARIADB_PASSWORD}};",
+- universal_docker.py:2264 f"      - ConnectionStrings__AppDbContext=Server=db_mariadb;Port=3306;Database={db_name};User=app_user;Password=${{MARIADB_PASSWORD}};",
+- universal_docker.py:2265 f"      - ConnectionStrings__ApplicationDbContext=Server=db_mariadb;Port=3306;Database={db_name};User=app_user;Password=${{MARIADB_PASSWORD}};",
+- universal_docker.py:2273 db_name = meta.get("db_name", "app_db")
+- universal_docker.py:2294 f"      - MONGO_URI=mongodb://app_user:${{MONGODB_PASSWORD}}@db_mongo:27017/{db_name}?authSource=admin",
+- universal_docker.py:2295 f"      - MONGODB_URI=mongodb://app_user:${{MONGODB_PASSWORD}}@db_mongo:27017/{db_name}?authSource=admin",
+- universal_docker.py:2296 f"      - CONNECTION_STRING=mongodb://app_user:${{MONGODB_PASSWORD}}@db_mongo:27017/{db_name}?authSource=admin",
+- universal_docker.py:2297 f"      - MONGO_URL=mongodb://app_user:${{MONGODB_PASSWORD}}@db_mongo:27017/{db_name}?authSource=admin",
+- universal_docker.py:2298 f"      - MONGODB_URL=mongodb://app_user:${{MONGODB_PASSWORD}}@db_mongo:27017/{db_name}?authSource=admin",
+- universal_docker.py:2299 f"      - DATABASE_URL=mongodb://app_user:${{MONGODB_PASSWORD}}@db_mongo:27017/{db_name}?authSource=admin",
+- universal_docker.py:2300 f"      - DB_HOST=db_mongo",
+- universal_docker.py:2301 f"      - DB_PORT=27017",
+- universal_docker.py:2302 f"      - DB_NAME={db_name}",
+- universal_docker.py:2331 "      - REDIS_PORT=6379",
+- universal_docker.py:2333 "      - REDIS_URL=redis://:${REDIS_PASSWORD}@db_redis:6379/0",
+- universal_docker.py:2365 current_host_port = existing.get("HOST_PORT")
+- universal_docker.py:2375 warn(f"Configured HOST_PORT={hp} is currently occupied by another container or process.")
+- universal_docker.py:2386 assigned_port = _find_free_host_port(target, exclude_project=PROJECT_NAME)
+- universal_docker.py:2394 current_backend_port = existing.get("BACKEND_PORT")
+- universal_docker.py:2402 warn(f"Configured BACKEND_PORT={bp} is currently occupied by another container or process.")
+- universal_docker.py:2429 hp_lbl = f"HOST_PORT={existing['HOST_PORT']}" if 'HOST_PORT' in existing else "CLI/Self-contained"
+- universal_docker.py:2430 bp_lbl = f", BACKEND_PORT={existing['BACKEND_PORT']}" if 'BACKEND_PORT' in existing else ""
+- universal_docker.py:2435 lines = [f"# {PROJECT_NAME} — copy to .env", f"HOST_PORT={meta_p}"]
+- universal_docker.py:2437 lines.append(f"BACKEND_PORT={meta.get('backend_port', 5000)}")
+- universal_docker.py:2477 collided_port = int(m_port_err.group(1))
+- universal_docker.py:2479 new_port = _find_free_host_port(collided_port + 1, exclude_project=PROJECT_NAME)
+- universal_docker.py:2483 txt = re.sub(r"^HOST_PORT=.*$", f"HOST_PORT={new_port}", txt, flags=re.M)
+- universal_docker.py:2486 log(f"[i] Retrying launch with HOST_PORT={new_port}...", "34")
+- universal_docker.py:2563 host_port = "8080"
+- universal_docker.py:2564 backend_port = "5000"
+- universal_docker.py:2567 if line.startswith("HOST_PORT="):
+- universal_docker.py:2568 host_port = line.split("=", 1)[1].strip()
+- universal_docker.py:2569 elif line.startswith("BACKEND_PORT="):
+- universal_docker.py:2570 backend_port = line.split("=", 1)[1].strip()
+
+## Startup hints
+- README.md:5 - **Stack**: Python 3.11 (FastAPI + Uvicorn)
+- README.md:13 uvicorn main:app --host 0.0.0.0 --port 8001
+- README.md:25 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8001"]
+- requirements.docker.txt:2 uvicorn==0.31.0
+- requirements.txt:2 uvicorn==0.31.0
+- universal_docker.py:11 - Python: 3.10 - 3.13 (Multi-stage builder -> slim runtime, FastAPI/Gunicorn/Django/Flask/Streamlit/Generic)
+- universal_docker.py:696 if re.search(r'^(fastapi|uvicorn)\b', req_text, re.M | re.I):
+- universal_docker.py:1140 legacy_cmd = 'CMD ["sh", "-c", "exe=$(find bin -name \'*.exe\' | head -n 1); if [ -n \\"$exe\\" ]; then exec mono \\"$exe\\"; else echo \'Build complete\'; fi"]'
+- universal_docker.py:1144 legacy_cmd = f'CMD ["sh", "-c", "if command -v xsp4 >/dev/null 2>&1; then exec xsp4 --port {p} --nonstop; else echo \'Legacy ASP.NET Web App build complete\'; sleep infinity; fi"]'
+- universal_docker.py:1176 {expose_line}{env_port}ENTRYPOINT ["sh", "-c", "if [ -f '{dll}' ]; then exec dotnet '{dll}'; else target=$(find . -maxdepth 1 -name '*.dll' ! -name 'Microsoft.*' ! -name 'System.*' ! -name 'Pomelo.*' | head -n 1); if [ -z \\"$target\\" ]; then echo 'No DLL found'; exit 1; fi; exec dotnet \\"$target\\"; fi"]
+- universal_docker.py:1194 build_step = "RUN pnpm run build" if meta["has_build"] else ""
+- universal_docker.py:1204 build_step = "RUN npm run build" if meta["has_build"] else ""
+- universal_docker.py:1244 CMD ["sh", "-c", "if [ -f server.js ]; then exec node server.js; elif [ -f .next/standalone/server.js ]; then exec node .next/standalone/server.js; else exec npm start; fi"]
+- universal_docker.py:1281 build_step = "RUN pnpm run build"
+- universal_docker.py:1287 build_step = "RUN npm run build"
+- universal_docker.py:1313 CMD ["nginx", "-g", "daemon off;"]
+- universal_docker.py:1409 if not re.search(r"\b(uvicorn)\b", req_content, re.I):
+- universal_docker.py:1410 extra.append("uvicorn")
+- universal_docker.py:1418 if not re.search(r"\bgunicorn\b", req_content, re.I):
+- universal_docker.py:1419 extra.append("gunicorn")
+- universal_docker.py:1422 cmd = f'["gunicorn", "--bind", "0.0.0.0:{p}", "--workers", "3", "{wsgi_target}"]'
+- universal_docker.py:1427 if not re.search(r"\bgunicorn\b", req_content, re.I):
+- universal_docker.py:1428 extra.append("gunicorn")
+- universal_docker.py:1431 cmd = f'["gunicorn", "--bind", "0.0.0.0:{p}", "--workers", "3", "{flask_app}"]'
+- universal_docker.py:1503 env_mod = os.environ.get("UVICORN_MODULE")
+- universal_docker.py:1530 print("[_universal_start] No FastAPI/Starlette app found. Set UVICORN_MODULE=<mod>:<var>", file=sys.stderr)
+- universal_docker.py:1533 os.execvp(sys.executable, [sys.executable, "-m", "uvicorn", found, "--host", os.environ.get("HOST", "0.0.0.0"), "--port", str(os.environ.get("PORT", "8000"))])
+- universal_docker.py:1553 CMD ["./gradlew", "assembleDebug", "--no-daemon", "--stacktrace"]
+- universal_docker.py:1588 ENTRYPOINT ["sh", "-c", "main_cls=$(find bin -name 'Main.class' | sed 's|bin/||;s|\\\\.class||;s|/|.|g' | head -n 1); if [ -n \\"$main_cls\\" ]; then exec java -cp 'bin:lib/*:.' \\"$main_cls\\"; else target=$(find . -name '*.jar' ! -name '*-sources.jar' | head -n 1); if [ -n \\"$target\\" ]; then exec java -jar \\"$target\\"; else exec java -cp 'bin:lib/*:.' Main; fi; fi"]
+- universal_docker.py:1609 ENTRYPOINT ["sh", "-c", "if [ -f app.jar ]; then exec java -jar app.jar; else exec java $(find . -maxdepth 2 -name '*.jar' ! -name '*-sources.jar' | head -n 1); fi"]
+- universal_docker.py:1625 ENTRYPOINT ["sh", "-c", "if [ -f app.jar ]; then exec java -jar app.jar; else exec java $(find . -maxdepth 2 -name '*.jar' ! -name '*-sources.jar' | head -n 1); fi"]
+- universal_docker.py:1651 CMD ["/app/server"]
+- universal_docker.py:1669 CMD ["/app/server"]
+- universal_docker.py:1691 CMD ["/app/server"]
+- universal_docker.py:1746 CMD ["bundle", "exec", "rackup", "-o", "0.0.0.0", "-p", "{p}"]
+- universal_docker.py:1757 CMD ["nginx", "-g", "daemon off;"]
+- universal_docker.py:1798 # Node.js projects often use bin/ (e.g. bin/www) as their primary runtime entrypoint
+- universal_docker.py:2180 init_vol = f"\n      - ./{sql_path}:/docker-entrypoint-initdb.d/01_init.sql:ro"
+- universal_docker.py:2227 init_vol = f"\n      - ./{sql_path}:/docker-entrypoint-initdb.d/01_init.sql:ro"
+- universal_docker.py:2658 print(f"[*] Entrypoint   : {meta['entry']}")
+- universal_docker.py:2684 if __name__ == "__main__":
+- prom-grafana\auto_monitoring.py:19 if __name__ == "__main__":
+- prom-grafana\monitoring_cli.py:568 if __name__ == "__main__":
+- prom-grafana\run_tests.py:44 if __name__ == "__main__":
+- prom-grafana\monitoring_core\detector.py:311 """Fully detect project architecture, language, database, port, and entrypoints with confidence scoring."""
+- prom-grafana\tests\test_detector.py:72 if __name__ == '__main__':
+- prom-grafana\tests\test_detector.py:73 app.run(host='0.0.0.0', port=5000)
+- prom-grafana\tests\test_detector.py:85 (proj / "requirements.txt").write_text("fastapi==0.100.0\nuvicorn==0.22.0\npsycopg2-binary\n")
+- prom-grafana\tests\test_detector.py:88 import uvicorn
+- prom-grafana\tests\test_detector.py:90 if __name__ == '__main__':
+- prom-grafana\tests\test_detector.py:91 uvicorn.run(app, host='0.0.0.0', port=8000)
+- prom-grafana\tests\test_detector.py:172 if __name__ == "__main__":
+- prom-grafana\tests\test_e2e.py:48 if __name__ == '__main__':
+- prom-grafana\tests\test_e2e.py:49 app.run(host='0.0.0.0', port=5000)
+- prom-grafana\tests\test_e2e.py:88 if __name__ == "__main__":
+- prom-grafana\tests\test_infra.py:120 if __name__ == "__main__":
+- prom-grafana\tests\test_injector.py:44 if __name__ == '__main__':
+- prom-grafana\tests\test_injector.py:45 app.run(port=5000)
+- prom-grafana\tests\test_injector.py:168 if __name__ == "__main__":
+- prom-grafana\tests\test_telemetry.py:52 if __name__ == "__main__":
+
+## Database hints
+- .env.example:3 postgres=
+- .env.example:4 mariadb=
+- .env.example:5 mongodb=
+- .env.example:6 redis=
+- main.py:6 import sqlite3
+- main.py:11 DB_PATH = os.getenv("DB_PATH", "/data/tasks.db")
+- main.py:15 conn = sqlite3.connect(DB_PATH)
+- main.py:48 conn = sqlite3.connect(DB_PATH)
+- main.py:49 conn.row_factory = sqlite3.Row
+- README.md:6 - **Database**: SQLite
+- universal_docker.py:15 - Go: 1.21 - 1.24 (CGO auto-detection + libsqlite3-0 runtime installation)
+- universal_docker.py:22 - PostgreSQL: 16-alpine (DATABASE_URL, PG* and DB_* environment suites, pg_isready healthcheck)
+- universal_docker.py:23 - MySQL / MariaDB: 11.4 (DATABASE_URL, MYSQL_* and DB_* suites, schema auto-mount, lower-case-table-names=1)
+- universal_docker.py:24 - MongoDB: 7-jammy (Dual MONGO_URI and MONGODB_URI, unauthenticated localhost admin ping)
+- universal_docker.py:25 - Redis: 7-alpine (REDISCLI_AUTH + REDIS_* environment suite, process-safe auth ping)
+- universal_docker.py:26 - SQLite: Embedded (Automated persistent Docker volume mount, root symlinks, SQLITE_PATH suite)
+- universal_docker.py:120 def _sanitize_db_name(name: str) -> str:
+- universal_docker.py:346 native_pkgs = {"psycopg2", "pillow", "cryptography", "pandas", "numpy", "cffi", "lxml", "scipy", "mysqlclient", "xgboost", "scikit-learn", "opencv-python", "opencv-python-headless", "torch", "lightgbm"}
+- universal_docker.py:392 needs_cgo = bool(re.search(r"(go-sqlite3|mattn/go-sqlite3)", go_text, re.I))
+- universal_docker.py:457 meta["databases"], meta["db_name"], meta["db_init_sql"], meta["sqlite_file"] = _detect_databases_accurately(files, names)
+- universal_docker.py:495 if any(k in pkg_txt for k in ["express", "fastify", "koa", "nest", "mongoose", "pg", "typeorm"]):
+- universal_docker.py:520 meta["db_name"] = b_meta.get("db_name", PROJECT_NAME)
+- universal_docker.py:522 meta["sqlite_file"] = b_meta.get("sqlite_file")
+- universal_docker.py:561 "databases": [], "db_name": "app_db", "db_init_sql": None, "sqlite_file": None
+- universal_docker.py:781 raw_db_name = None
+- universal_docker.py:783 sqlite_file = None
+- universal_docker.py:825 if m_db and not raw_db_name:
+- universal_docker.py:826 raw_db_name = m_db.group(1)
+- universal_docker.py:830 m_pg = re.search(r"(?:DATABASE_URL|POSTGRES_URL)\s*=\s*['\"]?postgres(?:ql)?://[^/]+/([a-zA-Z0-9_-]+)", env_text, re.I)
+- universal_docker.py:832 dbs.add("postgres")
+- universal_docker.py:833 if not raw_db_name:
+- universal_docker.py:834 raw_db_name = m_pg.group(1)
+- universal_docker.py:835 m_my = re.search(r"(?:DATABASE_URL|MYSQL_URL)\s*=\s*['\"]?mysql://[^/]+/([a-zA-Z0-9_-]+)", env_text, re.I)
+- universal_docker.py:837 dbs.add("mariadb")
+- universal_docker.py:838 if not raw_db_name:
+- universal_docker.py:839 raw_db_name = m_my.group(1)
+- universal_docker.py:840 m_mg = re.search(r"(?:MONGODB_URI|MONGO_URI)\s*=\s*['\"]?mongodb(?:\+srv)?://[^/]+/([a-zA-Z0-9_-]+)", env_text, re.I)
+- universal_docker.py:842 dbs.add("mongodb")
+- universal_docker.py:843 if not raw_db_name:
+- universal_docker.py:844 raw_db_name = m_mg.group(1)
+- universal_docker.py:845 if not raw_db_name:
+- universal_docker.py:846 m_named = re.search(r"^\s*(?:POSTGRES_DB|MYSQL_DATABASE|MARIADB_DATABASE|DB_NAME)\s*=\s*['\"]?([a-zA-Z0-9_-]+)", env_text, re.M | re.I)
+- universal_docker.py:848 raw_db_name = m_named.group(1)
+- universal_docker.py:852 # PostgreSQL
+- universal_docker.py:853 if re.search(r"(psycopg2|psycopg|asyncpg|npgsql|postgresql|jdbc:postgresql|pg_dump|\"pg\"|\"postgres\"|tokio-postgres|jackc/pgx|lib/pq)", manifests, re.I):
+- universal_docker.py:854 dbs.add("postgres")
+- universal_docker.py:856 # MySQL / MariaDB
+- universal_docker.py:857 if re.search(r"(mysqlclient|pymysql|mariadb|mysql2|jdbc:mysql|go-sql-driver/mysql|pomelo|mysqlconnector|mysql\.data|port=3306)", manifests, re.I):
+- universal_docker.py:858 dbs.add("mariadb")
+- universal_docker.py:860 # MongoDB
+- universal_docker.py:861 if re.search(r"(pymongo|motor|mongoose|mongodb\.driver|mongo-driver|spring-boot-starter-data-mongodb)", manifests, re.I):
+- universal_docker.py:862 dbs.add("mongodb")
+- universal_docker.py:864 # Redis
+- universal_docker.py:865 if re.search(r"(redis|ioredis|go-redis|spring-boot-starter-data-redis|predis|stackexchange\.redis)", manifests, re.I):
+- universal_docker.py:866 dbs.add("redis")
+- universal_docker.py:868 # SQLite
+- universal_docker.py:870 if f.suffix in {".db", ".sqlite", ".sqlite3"}:
+- universal_docker.py:871 dbs.add("sqlite")
+- universal_docker.py:873 sqlite_file = f.relative_to(ROOT).as_posix()
+- universal_docker.py:875 sqlite_file = f.name
+- universal_docker.py:878 if not sqlite_file and (re.search(r"(import\s+sqlite3|sqlite3|better-sqlite3|microsoft\.entityframeworkcore\.sqlite)", manifests)):
+- universal_docker.py:879 dbs.add("sqlite")
+- universal_docker.py:900 mysql_signals = 0
+- universal_docker.py:902 mysql_pattern = re.compile(r"\b(?:engine\s*=\s*(?:innodb|myisam|memory|aria)|auto_increment|utf8mb4_|latin1_swedish_ci)\b|LOCK\s+TABLES", re.I)
+- universal_docker.py:908 if mysql_pattern.search(sql_text):
+- universal_docker.py:909 mysql_signals += 1
+- universal_docker.py:916 if m_db and not raw_db_name:
+- universal_docker.py:917 raw_db_name = m_db.group(1)
+- universal_docker.py:921 if not raw_db_name and not is_generic:
+- universal_docker.py:922 raw_db_name = f.stem
+- universal_docker.py:924 if "mariadb" not in dbs and "postgres" not in dbs:
+- universal_docker.py:925 if pg_signals > mysql_signals:
+- universal_docker.py:926 dbs.add("postgres")
+- universal_docker.py:928 dbs.add("mariadb")
+- universal_docker.py:934 if re.search(r"(pdo_mysql|mysql:|mysqli|mysqli_connect|mysql_connect)", php_text, re.I):
+- universal_docker.py:935 dbs.add("mariadb")
+- universal_docker.py:936 if not raw_db_name:
+- universal_docker.py:939 m_db = re.search(r"new\s+mysqli\s*\(\s*[^,]+,\s*[^,]+,\s*[^,]+,\s*['\"]([a-zA-Z0-9_-]+)['\"]", php_text, re.I)
+- universal_docker.py:941 m_db = re.search(r"mysqli_connect\s*\(\s*[^,]+,\s*[^,]+,\s*[^,]+,\s*['\"]([a-zA-Z0-9_-]+)['\"]", php_text, re.I)
+- universal_docker.py:943 m_db = re.search(r"mysql_select_db\s*\(\s*['\"]([a-zA-Z0-9_-]+)['\"]", php_text, re.I)
+- universal_docker.py:945 m_db = re.search(r"define\s*\(\s*['\"]DB_NAME['\"]\s*,\s*['\"]([a-zA-Z0-9_-]+)['\"]", php_text, re.I)
+- universal_docker.py:947 raw_db_name = m_db.group(1)
+- universal_docker.py:951 if f.suffix == ".py" and not raw_db_name:
+- universal_docker.py:957 raw_db_name = m_db.group(1)
+- universal_docker.py:961 if f.suffix in {".js", ".ts"} and not raw_db_name:
+- universal_docker.py:965 raw_db_name = m_db.group(1)
+- universal_docker.py:967 final_db_name = _sanitize_db_name(raw_db_name if raw_db_name else PROJECT_NAME)
+- universal_docker.py:968 return sorted(dbs), final_db_name, db_init_sql, sqlite_file
+- universal_docker.py:977 if meta.get("stack") != "php" or "mariadb" not in meta.get("databases", []):
+- universal_docker.py:980 db_name = meta.get("db_name", "app_db")
+- universal_docker.py:990 if "getenv('DB_HOST')" in content or 'getenv("DB_HOST")' in content:
+- universal_docker.py:993 # Look for hardcoded mysqli: $conn = new mysqli("localhost", ...)
+- universal_docker.py:994 m_mysqli = re.search(r'(?:\$(\w+)\s*=\s*)?new\s+mysqli\s*\(\s*["\']localhost["\']\s*,\s*["\']([^"\']*)["\']\s*,\s*["\']([^"\']*)["\']\s*,\s*["\']([^"\']*)["\']\s*\)', content)
+- universal_docker.py:995 if m_mysqli:
+- universal_docker.py:996 var_name = m_mysqli.group(1) or "conn"
+- universal_docker.py:997 orig_user = m_mysqli.group(2) or "root"
+- universal_docker.py:998 orig_pass = m_mysqli.group(3) or ""
+- universal_docker.py:999 orig_db = m_mysqli.group(4) or db_name
+- universal_docker.py:1006 f"$db_host = getenv('DB_HOST') ?: (getenv('MYSQL_HOST') ?: 'localhost');\n"
+- universal_docker.py:1007 f"$db_user = getenv('DB_USER') ?: (getenv('MYSQL_USER') ?: '{orig_user}');\n"
+- universal_docker.py:1008 f"$db_pass = getenv('DB_PASSWORD') !== false ? getenv('DB_PASSWORD') : (getenv('MYSQL_PASSWORD') !== false ? getenv('MYSQL_PASSWORD') : '{orig_pass}');\n"
+- universal_docker.py:1009 f"$db_name = getenv('DB_NAME') ?: (getenv('MYSQL_DATABASE') ?: '{orig_db}');\n"
+- universal_docker.py:1010 f"$db_port = (int)(getenv('DB_PORT') ?: (getenv('MYSQL_PORT') ?: 3306));\n"
+- universal_docker.py:1011 f"${var_name} = new mysqli($db_host, $db_user, $db_pass, $db_name, $db_port)"
+- universal_docker.py:1013 new_content = content[:m_mysqli.start()] + replacement + content[m_mysqli.end():]
+- universal_docker.py:1333 # Fix yanked mysql-connector-python versions: 8.0.6 to 8.0.22 (Oracle deleted these from PyPI)
+- universal_docker.py:1334 if re.match(r"^mysql-connector-python==8\.0\.(?:[6-9]|1[0-9]|2[0-2])\b", trimmed, re.I):
+- universal_docker.py:1335 trimmed = "mysql-connector-python>=8.0.23"
+- universal_docker.py:1351 sqlite_file = meta.get("sqlite_file")
+- universal_docker.py:1356 if build_tools or "postgres" in meta["databases"]:
+- universal_docker.py:1454 sqlite_prep = ""
+- universal_docker.py:1455 if "sqlite" in meta["databases"]:
+- universal_docker.py:1456 db_name = Path(sqlite_file).name if sqlite_file else "app.db"
+- universal_docker.py:1457 sqlite_prep = (
+- universal_docker.py:1459 f"if [ -f {db_name} ]; then cp -n {db_name} /app/data/ 2>/dev/null || true; "
+- universal_docker.py:1460 f"ln -sf /app/data/{db_name} /app/{db_name} 2>/dev/null || true; fi\n"
+- universal_docker.py:1479 {sqlite_prep}{probe}{probe_py}RUN useradd --create-home --uid 1001 appuser && chown -R appuser:appuser /app
+- universal_docker.py:1562 sqlite_prep = ""
+- universal_docker.py:1563 if "sqlite" in meta["databases"]:
+- universal_docker.py:1564 db_name = Path(meta.get("sqlite_file") or "app.db").name
+- universal_docker.py:1565 sqlite_prep = (
+- universal_docker.py:1567 f"if [ -f {db_name} ]; then cp -n {db_name} /app/data/ 2>/dev/null || true; "
+- universal_docker.py:1568 f"ln -sf /app/data/{db_name} /app/{db_name} 2>/dev/null || true; fi && "
+- universal_docker.py:1586 {sqlite_prep}USER appuser
+- universal_docker.py:1638 RUN apt-get update && apt-get install -y --no-install-recommends build-essential gcc libc6-dev libsqlite3-dev && rm -rf /var/lib/apt/lists/*
+- universal_docker.py:1645 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libsqlite3-0 curl && rm -rf /var/lib/apt/lists/*
+- universal_docker.py:1705 if "mariadb" in dbs or "mysql" in dbs:
+- universal_docker.py:1706 db_exts.append("RUN docker-php-ext-install pdo pdo_mysql mysqli")
+- universal_docker.py:1707 if "postgres" in dbs:
+- universal_docker.py:1855 db_name = meta.get("db_name", PROJECT_NAME)
+- universal_docker.py:1860 if db == "sqlite":
+- universal_docker.py:1863 "postgres": lambda: _postgres_service(meta),
+- universal_docker.py:1864 "mariadb": lambda: _mariadb_service(meta),
+- universal_docker.py:1865 "mongodb": lambda: _mongo_service(meta),
+- universal_docker.py:1866 "redis": lambda: _redis_service(meta)
+- universal_docker.py:2013 db_name = meta.get("db_name", "app_db")
+- universal_docker.py:2020 if "mariadb" in meta["databases"]:
+- universal_docker.py:2021 env_lines.append(f"      - ConnectionStrings__DefaultConnection=server=db_mariadb;port=3306;database={db_name};user=app_user;password=${{MARIADB_PASSWORD}}")
+- universal_docker.py:2022 elif "postgres" in meta["databases"]:
+- universal_docker.py:2023 env_lines.append(f"      - ConnectionStrings__DefaultConnection=Host=db_postgres;Port=5432;Database={db_name};Username=app_user;Password=${{POSTGRES_PASSWORD}}")
+- universal_docker.py:2026 if "postgres" in meta["databases"]:
+- universal_docker.py:2027 env_lines.append(f"      - SPRING_DATASOURCE_URL=jdbc:postgresql://db_postgres:5432/{db_name}")
+- universal_docker.py:2029 env_lines.append("      - SPRING_DATASOURCE_PASSWORD=${POSTGRES_PASSWORD}")
+- universal_docker.py:2030 elif "mariadb" in meta["databases"]:
+- universal_docker.py:2031 env_lines.append(f"      - SPRING_DATASOURCE_URL=jdbc:mariadb://db_mariadb:3306/{db_name}")
+- universal_docker.py:2033 env_lines.append("      - SPRING_DATASOURCE_PASSWORD=${MARIADB_PASSWORD}")
+- universal_docker.py:2036 if "postgres" in meta["databases"]:
+- universal_docker.py:2037 env_lines.append(f"      - POSTGRES_DB={db_name}")
+- universal_docker.py:2038 env_lines.append("      - POSTGRES_USER=app_user")
+- universal_docker.py:2039 env_lines.append("      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}")
+- universal_docker.py:2040 env_lines.append("      - POSTGRES_HOST=db_postgres")
+- universal_docker.py:2041 env_lines.append("      - POSTGRES_PORT=5432")
+- universal_docker.py:2044 has_sqlite = "sqlite" in meta["databases"]
+- universal_docker.py:2046 if has_sqlite:
+- universal_docker.py:2047 sqlite_name = Path(meta.get("sqlite_file") or "app.db").name
+- universal_docker.py:2048 env_lines.append(f"      - SQLITE_PATH=/app/data/{sqlite_name}")
+- universal_docker.py:2049 env_lines.append(f"      - SQLITE_DATABASE=/app/data/{sqlite_name}")
+- universal_docker.py:2050 env_lines.append(f"      - DATABASE_URL=sqlite:////app/data/{sqlite_name}")
+- universal_docker.py:2053 if db == "sqlite":
+- universal_docker.py:2056 "postgres": lambda: _postgres_service(meta),
+- universal_docker.py:2057 "mariadb": lambda: _mariadb_service(meta),
+- universal_docker.py:2058 "mongodb": lambda: _mongo_service(meta),
+- universal_docker.py:2059 "redis": lambda: _redis_service(meta)
+- universal_docker.py:2077 if has_sqlite:
+- universal_docker.py:2078 web_volumes_block = "    volumes:\n      - sqlite_data:/app/data\n"
+- universal_docker.py:2079 if "sqlite_data" not in volumes:
+- universal_docker.py:2080 volumes.append("sqlite_data")
+- universal_docker.py:2175 def _postgres_service(meta):
+- universal_docker.py:2176 db_name = meta.get("db_name", "app_db")
+- universal_docker.py:2182 f"""  db_postgres:
+- universal_docker.py:2183 image: postgres:16-alpine
+- universal_docker.py:2184 container_name: {PROJECT_NAME}_db_postgres
+- universal_docker.py:2189 POSTGRES_DB: {db_name}
+- universal_docker.py:2190 POSTGRES_USER: app_user
+- universal_docker.py:2191 POSTGRES_PASSWORD: ${{POSTGRES_PASSWORD}}
+- universal_docker.py:2193 - postgres_data:/var/lib/postgresql/data{init_vol}
+- universal_docker.py:2195 test: ["CMD-SHELL", "pg_isready -U app_user -d {db_name}"]
+- universal_docker.py:2202 "      - DB_HOST=db_postgres",
+- universal_docker.py:2203 "      - DB_PORT=5432",
+- universal_docker.py:2204 "      - PGHOST=db_postgres",
+- universal_docker.py:2207 "      - PGPASSWORD=${POSTGRES_PASSWORD}",
+- universal_docker.py:2208 f"      - PGDATABASE={db_name}",
+- universal_docker.py:2209 f"      - DB_NAME={db_name}",
+- universal_docker.py:2211 "      - DB_PASSWORD=${POSTGRES_PASSWORD}",
+- universal_docker.py:2212 f"      - DATABASE_URL=postgresql://app_user:${{POSTGRES_PASSWORD}}@db_postgres:5432/{db_name}",
+- universal_docker.py:2213 f"      - ConnectionStrings__DefaultConnection=Host=db_postgres;Port=5432;Database={db_name};Username=app_user;Password=${{POSTGRES_PASSWORD}};",
+- universal_docker.py:2214 f"      - ConnectionStrings__AppDbContext=Host=db_postgres;Port=5432;Database={db_name};Username=app_user;Password=${{POSTGRES_PASSWORD}};",
+- universal_docker.py:2215 f"      - ConnectionStrings__ApplicationDbContext=Host=db_postgres;Port=5432;Database={db_name};Username=app_user;Password=${{POSTGRES_PASSWORD}};",
+- universal_docker.py:2217 "postgres_data",
+- universal_docker.py:2218 "db_postgres",
+- universal_docker.py:2222 def _mariadb_service(meta):
+- universal_docker.py:2223 db_name = meta.get("db_name", "app_db")
+- universal_docker.py:2230 f"""  db_mariadb:
+- universal_docker.py:2231 image: mariadb:11.4
+- universal_docker.py:2232 container_name: {PROJECT_NAME}_db_mariadb
+- universal_docker.py:2238 MARIADB_ROOT_PASSWORD: ${{MARIADB_ROOT_PASSWORD}}
+- universal_docker.py:2239 MARIADB_DATABASE: {db_name}
+- universal_docker.py:2240 MARIADB_USER: app_user
+- universal_docker.py:2241 MARIADB_PASSWORD: ${{MARIADB_PASSWORD}}
+- universal_docker.py:2243 - mariadb_data:/var/lib/mysql{init_vol}
+
+
+> Hints are static matches, not proof of runtime configuration.
+> Review secret references and startup behavior before deployment.

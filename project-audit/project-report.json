@@ -1,0 +1,2683 @@
+﻿{
+    "GeneratedAt":  "2026-11-26T10:49:38.6158920+05:30",
+    "ProjectRoot":  "D:\\devops\\20projects\\01-task-tracker",
+    "FileCount":  40,
+    "Files":  [
+                  ".env",
+                  ".env.example",
+                  "main.py",
+                  "prom-grafana\\apply-monitoring.bat",
+                  "prom-grafana\\auto_monitoring.py",
+                  "prom-grafana\\docker-compose.yml",
+                  "prom-grafana\\grafana\\provisioning\\dashboards\\dashboard.yml",
+                  "prom-grafana\\grafana\\provisioning\\dashboards\\nodejs-dashboard.json",
+                  "prom-grafana\\grafana\\provisioning\\dashboards\\universal-app-dashboard.json",
+                  "prom-grafana\\grafana\\provisioning\\datasources\\datasource.yml",
+                  "prom-grafana\\monitoring.bat",
+                  "prom-grafana\\monitoring_cli.py",
+                  "prom-grafana\\monitoring_core\\__init__.py",
+                  "prom-grafana\\monitoring_core\\colors.py",
+                  "prom-grafana\\monitoring_core\\detector.py",
+                  "prom-grafana\\monitoring_core\\infra.py",
+                  "prom-grafana\\monitoring_core\\injector.py",
+                  "prom-grafana\\monitoring_core\\telemetry_templates.py",
+                  "prom-grafana\\monitoring_core\\traffic_simulator.py",
+                  "prom-grafana\\prometheus\\alert_rules.yml",
+                  "prom-grafana\\prometheus\\alertmanager.yml",
+                  "prom-grafana\\prometheus\\probes\\contact-crm-php-mariadb.json",
+                  "prom-grafana\\prometheus\\prometheus.yml",
+                  "prom-grafana\\prometheus\\prometheus.yml.bak",
+                  "prom-grafana\\README.md",
+                  "prom-grafana\\requirements.txt",
+                  "prom-grafana\\run_tests.py",
+                  "prom-grafana\\start-monitoring.bat",
+                  "prom-grafana\\stop-monitoring.bat",
+                  "prom-grafana\\tests\\__init__.py",
+                  "prom-grafana\\tests\\test_detector.py",
+                  "prom-grafana\\tests\\test_e2e.py",
+                  "prom-grafana\\tests\\test_infra.py",
+                  "prom-grafana\\tests\\test_injector.py",
+                  "prom-grafana\\tests\\test_telemetry.py",
+                  "README.md",
+                  "requirements.docker.txt",
+                  "requirements.txt",
+                  "static\\index.html",
+                  "universal_docker.py"
+              ],
+    "Languages":  [
+                      "Python"
+                  ],
+    "Manifests":  [
+                      "requirements.txt",
+                      "prom-grafana\\docker-compose.yml",
+                      "prom-grafana\\requirements.txt"
+                  ],
+    "PortCandidates":  [
+                           80,
+                           3000,
+                           3306,
+                           5000,
+                           5002,
+                           5432,
+                           6379,
+                           8000,
+                           8001,
+                           8080,
+                           8084,
+                           8099,
+                           9090,
+                           9093,
+                           9115,
+                           27017
+                       ],
+    "FrameworkDatabasePortHints":  [
+                                       {
+                                           "File":  ".env",
+                                           "Line":  2,
+                                           "Match":  "HOST_PORT=5002"
+                                       },
+                                       {
+                                           "File":  ".env.example",
+                                           "Line":  2,
+                                           "Match":  "HOST_PORT=5002"
+                                       },
+                                       {
+                                           "File":  "main.py",
+                                           "Line":  1,
+                                           "Match":  "from fastapi import FastAPI, HTTPException"
+                                       },
+                                       {
+                                           "File":  "main.py",
+                                           "Line":  2,
+                                           "Match":  "from fastapi.staticfiles import StaticFiles"
+                                       },
+                                       {
+                                           "File":  "main.py",
+                                           "Line":  3,
+                                           "Match":  "from fastapi.responses import FileResponse"
+                                       },
+                                       {
+                                           "File":  "main.py",
+                                           "Line":  6,
+                                           "Match":  "import sqlite3"
+                                       },
+                                       {
+                                           "File":  "main.py",
+                                           "Line":  9,
+                                           "Match":  "app = FastAPI(title=\"Task Tracker API\")"
+                                       },
+                                       {
+                                           "File":  "main.py",
+                                           "Line":  15,
+                                           "Match":  "conn = sqlite3.connect(DB_PATH)"
+                                       },
+                                       {
+                                           "File":  "main.py",
+                                           "Line":  48,
+                                           "Match":  "conn = sqlite3.connect(DB_PATH)"
+                                       },
+                                       {
+                                           "File":  "main.py",
+                                           "Line":  49,
+                                           "Match":  "conn.row_factory = sqlite3.Row"
+                                       },
+                                       {
+                                           "File":  "README.md",
+                                           "Line":  5,
+                                           "Match":  "- **Stack**: Python 3.11 (FastAPI + Uvicorn)"
+                                       },
+                                       {
+                                           "File":  "README.md",
+                                           "Line":  13,
+                                           "Match":  "uvicorn main:app --host 0.0.0.0 --port 8001"
+                                       },
+                                       {
+                                           "File":  "README.md",
+                                           "Line":  24,
+                                           "Match":  "EXPOSE 8001"
+                                       },
+                                       {
+                                           "File":  "README.md",
+                                           "Line":  25,
+                                           "Match":  "CMD [\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8001\"]"
+                                       },
+                                       {
+                                           "File":  "requirements.docker.txt",
+                                           "Line":  1,
+                                           "Match":  "fastapi==0.115.0"
+                                       },
+                                       {
+                                           "File":  "requirements.docker.txt",
+                                           "Line":  2,
+                                           "Match":  "uvicorn==0.31.0"
+                                       },
+                                       {
+                                           "File":  "requirements.txt",
+                                           "Line":  1,
+                                           "Match":  "fastapi==0.115.0"
+                                       },
+                                       {
+                                           "File":  "requirements.txt",
+                                           "Line":  2,
+                                           "Match":  "uvicorn==0.31.0"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  11,
+                                           "Match":  "- Python: 3.10 - 3.13 (Multi-stage builder -\u003e slim runtime, FastAPI/Gunicorn/Django/Flask/Streamlit/Generic)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  12,
+                                           "Match":  "- Node.js: 20, 22, 24 (Active LTS, Next.js Standalone/Standard, NestJS, Vite, Express, SPA)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  13,
+                                           "Match":  "- .NET: 6.0 - 9.0 (ASP.NET Core, Web API, Razor Pages, dynamic assembly discovery)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  15,
+                                           "Match":  "- Go: 1.21 - 1.24 (CGO auto-detection + libsqlite3-0 runtime installation)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  18,
+                                           "Match":  "- Ruby: 3.2, 3.3 (Multi-stage builder -\u003e slim runtime, Rails, Sinatra, Puma, Bundler)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  22,
+                                           "Match":  "- PostgreSQL: 16-alpine (DATABASE_URL, PG* and DB_* environment suites, pg_isready healthcheck)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  23,
+                                           "Match":  "- MySQL / MariaDB: 11.4 (DATABASE_URL, MYSQL_* and DB_* suites, schema auto-mount, lower-case-table-names=1)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  24,
+                                           "Match":  "- MongoDB: 7-jammy (Dual MONGO_URI and MONGODB_URI, unauthenticated localhost admin ping)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  65,
+                                           "Match":  "\"__pycache__\", \"dist\", \"build\", \".idea\", \".vscode\", \".next\", \".nuxt\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  120,
+                                           "Match":  "def _sanitize_db_name(name: str) -\u003e str:"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  167,
+                                           "Match":  "s.bind((\"0.0.0.0\", port))"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  176,
+                                           "Match":  "target_port = 8080"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  178,
+                                           "Match":  "if target_port == 80:"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  191,
+                                           "Match":  "s.bind((\"\", 0))"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  219,
+                                           "Match":  "meta.update(stack=\"android\", port=None, entry=\"gradlew\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  223,
+                                           "Match":  "meta.update(stack=\"dotnet\", port=_detect_port(files, 8080), entry=\"Program.cs\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  233,
+                                           "Match":  "if \"Microsoft.NET.Sdk.Web\" in c_text:"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  249,
+                                           "Match":  "if \"\u003cOutputType\u003eExe\u003c/OutputType\u003e\" in c_text and \"Microsoft.NET.Sdk.Web\" not in c_text:"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  297,
+                                           "Match":  "spa_configs = {\"vite.config.js\", \"vite.config.ts\", \"angular.json\", \"vue.config.js\", \"svelte.config.js\"}"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  346,
+                                           "Match":  "native_pkgs = {\"psycopg2\", \"pillow\", \"cryptography\", \"pandas\", \"numpy\", \"cffi\", \"lxml\", \"scipy\", \"mysqlclient\", \"xgboost\", \"scikit-learn\", \"opencv-python\", \"opencv-python-headless\", \"torch\", \"lightgbm\"}"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  365,
+                                           "Match":  "if re.search(r\"=\\s*(?:fastapi\\.)?FastAPI\\(\", txt) or re.search(r\"=\\s*(?:flask\\.)?Flask\\(\", txt):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  378,
+                                           "Match":  "meta[\"framework\"] = \"django\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  379,
+                                           "Match":  "meta[\"django_wsgi\"] = _detect_django_wsgi(files, target_dir)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  382,
+                                           "Match":  "if meta[\"framework\"] == \"flask\":"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  383,
+                                           "Match":  "meta[\"flask_app\"] = _detect_flask_app(meta[\"entry\"], files, target_dir)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  392,
+                                           "Match":  "needs_cgo = bool(re.search(r\"(go-sqlite3|mattn/go-sqlite3)\", go_text, re.I))"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  398,
+                                           "Match":  "meta.update(stack=\"go\", port=_detect_port(files, 8080), entry=_detect_go_entry(rel),"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  403,
+                                           "Match":  "meta.update(stack=\"rust\", port=_detect_port(files, 8080), entry=_detect_rust_bin())"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  426,
+                                           "Match":  "if \"spring-boot\" in txt:"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  433,
+                                           "Match":  "if \"org.springframework.boot\" in txt:"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  436,
+                                           "Match":  "port=_detect_port(files, 8080), entry=entry)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  440,
+                                           "Match":  "meta.update(stack=\"php\", port=_detect_port(files, 80), entry=\"index.php\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  445,
+                                           "Match":  "meta.update(stack=\"ruby\", port=_detect_port(files, 3000), entry=\"config.ru\" if \"config.ru\" in names else \"app.rb\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  449,
+                                           "Match":  "meta.update(stack=\"static\", port=80, entry=\"index.html\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  457,
+                                           "Match":  "meta[\"databases\"], meta[\"db_name\"], meta[\"db_init_sql\"], meta[\"sqlite_file\"] = _detect_databases_accurately(files, names)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  495,
+                                           "Match":  "if any(k in pkg_txt for k in [\"express\", \"fastify\", \"koa\", \"nest\", \"mongoose\", \"pg\", \"typeorm\"]):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  506,
+                                           "Match":  "if any((d / f).exists() for f in [\"vite.config.ts\", \"vite.config.js\", \"next.config.js\", \"index.html\"]):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  520,
+                                           "Match":  "meta[\"db_name\"] = b_meta.get(\"db_name\", PROJECT_NAME)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  556,
+                                           "Match":  "\"django_wsgi\": None, \"flask_app\": None,"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  561,
+                                           "Match":  "\"databases\": [], \"db_name\": \"app_db\", \"db_init_sql\": None, \"sqlite_file\": None"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  612,
+                                           "Match":  "# Django version compatibility detection"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  613,
+                                           "Match":  "dm = re.search(r\u0027^\\s*django\\s*([=\u003e\u003c~^!]+)\\s*([0-9]+)(?:\\.([0-9]+))?\u0027, req_text, re.M | re.I)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  639,
+                                           "Match":  "def _detect_django_wsgi(files, target_dir: Path = None) -\u003e str:"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  658,
+                                           "Match":  "def _detect_flask_app(entry_name: str, files, target_dir: Path = None) -\u003e str:"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  664,
+                                           "Match":  "m = re.search(r\"^\\s*([a-zA-Z0-9_]+)\\s*=\\s*(?:flask\\.)?Flask\\(\", txt, re.M)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  678,
+                                           "Match":  "if re.search(r\u0027^\\s*(?:import\\s+django|from\\s+django\\s+import)\u0027, text, re.M) or \"DJANGO_SETTINGS_MODULE\" in text:"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  679,
+                                           "Match":  "return \"django\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  680,
+                                           "Match":  "if re.search(r\u0027^\\s*(?:import\\s+fastapi|from\\s+fastapi\\s+import)\u0027, text, re.M):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  681,
+                                           "Match":  "return \"fastapi\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  682,
+                                           "Match":  "if re.search(r\u0027^\\s*(?:import\\s+flask|from\\s+flask\\s+import)\u0027, text, re.M):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  683,
+                                           "Match":  "return \"flask\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  696,
+                                           "Match":  "if re.search(r\u0027^(fastapi|uvicorn)\\b\u0027, req_text, re.M | re.I):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  697,
+                                           "Match":  "return \"fastapi\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  698,
+                                           "Match":  "if re.search(r\u0027^(flask)\\b\u0027, req_text, re.M | re.I):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  699,
+                                           "Match":  "return \"flask\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  700,
+                                           "Match":  "if re.search(r\u0027^(django)\\b\u0027, req_text, re.M | re.I):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  701,
+                                           "Match":  "return \"django\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  708,
+                                           "Match":  "if re.search(r\u0027^\\s*(?:import\\s+fastapi|from\\s+fastapi\\s+import)\u0027, f_txt, re.M):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  709,
+                                           "Match":  "return \"fastapi\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  710,
+                                           "Match":  "if re.search(r\u0027^\\s*(?:import\\s+flask|from\\s+flask\\s+import)\u0027, f_txt, re.M):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  711,
+                                           "Match":  "return \"flask\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  712,
+                                           "Match":  "if re.search(r\u0027^\\s*(?:import\\s+django|from\\s+django\\s+import)\u0027, f_txt, re.M):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  713,
+                                           "Match":  "return \"django\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  781,
+                                           "Match":  "raw_db_name = None"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  825,
+                                           "Match":  "if m_db and not raw_db_name:"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  826,
+                                           "Match":  "raw_db_name = m_db.group(1)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  830,
+                                           "Match":  "m_pg = re.search(r\"(?:DATABASE_URL|POSTGRES_URL)\\s*=\\s*[\u0027\\\"]?postgres(?:ql)?://[^/]+/([a-zA-Z0-9_-]+)\", env_text, re.I)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  833,
+                                           "Match":  "if not raw_db_name:"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  834,
+                                           "Match":  "raw_db_name = m_pg.group(1)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  835,
+                                           "Match":  "m_my = re.search(r\"(?:DATABASE_URL|MYSQL_URL)\\s*=\\s*[\u0027\\\"]?mysql://[^/]+/([a-zA-Z0-9_-]+)\", env_text, re.I)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  838,
+                                           "Match":  "if not raw_db_name:"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  839,
+                                           "Match":  "raw_db_name = m_my.group(1)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  840,
+                                           "Match":  "m_mg = re.search(r\"(?:MONGODB_URI|MONGO_URI)\\s*=\\s*[\u0027\\\"]?mongodb(?:\\+srv)?://[^/]+/([a-zA-Z0-9_-]+)\", env_text, re.I)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  843,
+                                           "Match":  "if not raw_db_name:"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  844,
+                                           "Match":  "raw_db_name = m_mg.group(1)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  845,
+                                           "Match":  "if not raw_db_name:"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  846,
+                                           "Match":  "m_named = re.search(r\"^\\s*(?:POSTGRES_DB|MYSQL_DATABASE|MARIADB_DATABASE|DB_NAME)\\s*=\\s*[\u0027\\\"]?([a-zA-Z0-9_-]+)\", env_text, re.M | re.I)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  848,
+                                           "Match":  "raw_db_name = m_named.group(1)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  853,
+                                           "Match":  "if re.search(r\"(psycopg2|psycopg|asyncpg|npgsql|postgresql|jdbc:postgresql|pg_dump|\\\"pg\\\"|\\\"postgres\\\"|tokio-postgres|jackc/pgx|lib/pq)\", manifests, re.I):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  857,
+                                           "Match":  "if re.search(r\"(mysqlclient|pymysql|mariadb|mysql2|jdbc:mysql|go-sql-driver/mysql|pomelo|mysqlconnector|mysql\\.data|port=3306)\", manifests, re.I):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  861,
+                                           "Match":  "if re.search(r\"(pymongo|motor|mongoose|mongodb\\.driver|mongo-driver|spring-boot-starter-data-mongodb)\", manifests, re.I):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  865,
+                                           "Match":  "if re.search(r\"(redis|ioredis|go-redis|spring-boot-starter-data-redis|predis|stackexchange\\.redis)\", manifests, re.I):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  870,
+                                           "Match":  "if f.suffix in {\".db\", \".sqlite\", \".sqlite3\"}:"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  878,
+                                           "Match":  "if not sqlite_file and (re.search(r\"(import\\s+sqlite3|sqlite3|better-sqlite3|microsoft\\.entityframeworkcore\\.sqlite)\", manifests)):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  916,
+                                           "Match":  "if m_db and not raw_db_name:"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  917,
+                                           "Match":  "raw_db_name = m_db.group(1)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  921,
+                                           "Match":  "if not raw_db_name and not is_generic:"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  922,
+                                           "Match":  "raw_db_name = f.stem"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  936,
+                                           "Match":  "if not raw_db_name:"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  945,
+                                           "Match":  "m_db = re.search(r\"define\\s*\\(\\s*[\u0027\\\"]DB_NAME[\u0027\\\"]\\s*,\\s*[\u0027\\\"]([a-zA-Z0-9_-]+)[\u0027\\\"]\", php_text, re.I)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  947,
+                                           "Match":  "raw_db_name = m_db.group(1)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  951,
+                                           "Match":  "if f.suffix == \".py\" and not raw_db_name:"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  957,
+                                           "Match":  "raw_db_name = m_db.group(1)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  961,
+                                           "Match":  "if f.suffix in {\".js\", \".ts\"} and not raw_db_name:"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  965,
+                                           "Match":  "raw_db_name = m_db.group(1)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  967,
+                                           "Match":  "final_db_name = _sanitize_db_name(raw_db_name if raw_db_name else PROJECT_NAME)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  968,
+                                           "Match":  "return sorted(dbs), final_db_name, db_init_sql, sqlite_file"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  980,
+                                           "Match":  "db_name = meta.get(\"db_name\", \"app_db\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  990,
+                                           "Match":  "if \"getenv(\u0027DB_HOST\u0027)\" in content or \u0027getenv(\"DB_HOST\")\u0027 in content:"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  999,
+                                           "Match":  "orig_db = m_mysqli.group(4) or db_name"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1006,
+                                           "Match":  "f\"$db_host = getenv(\u0027DB_HOST\u0027) ?: (getenv(\u0027MYSQL_HOST\u0027) ?: \u0027localhost\u0027);\\n\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1009,
+                                           "Match":  "f\"$db_name = getenv(\u0027DB_NAME\u0027) ?: (getenv(\u0027MYSQL_DATABASE\u0027) ?: \u0027{orig_db}\u0027);\\n\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1010,
+                                           "Match":  "f\"$db_port = (int)(getenv(\u0027DB_PORT\u0027) ?: (getenv(\u0027MYSQL_PORT\u0027) ?: 3306));\\n\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1011,
+                                           "Match":  "f\"${var_name} = new mysqli($db_host, $db_user, $db_pass, $db_name, $db_port)\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1141,
+                                           "Match":  "legacy_expose = \"\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1143,
+                                           "Match":  "legacy_expose = f\"EXPOSE {p}\\n\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1144,
+                                           "Match":  "legacy_cmd = f\u0027CMD [\"sh\", \"-c\", \"if command -v xsp4 \u003e/dev/null 2\u003e\u00261; then exec xsp4 --port {p} --nonstop; else echo \\\u0027Legacy ASP.NET Web App build complete\\\u0027; sleep infinity; fi\"]\u0027"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1161,
+                                           "Match":  "expose_line = f\"EXPOSE {p}\\n\" if not is_console else \"\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1162,
+                                           "Match":  "env_port = f\"ENV PORT={p} \\\\\\n    ASPNETCORE_HTTP_PORTS={p} \\\\\\n    ASPNETCORE_URLS=http://+:{p}\\n\" if not is_console else \"\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1210,
+                                           "Match":  "f\"RUN printf \u0027const port = process.argv[2] || {p};\\\\n\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1241,
+                                           "Match":  "{probe_js}ENV NODE_ENV=production HOST=0.0.0.0 PORT={p}"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1243,
+                                           "Match":  "EXPOSE {p}"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1264,
+                                           "Match":  "{probe_js}ENV NODE_ENV=production HOST=0.0.0.0 PORT={p}"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1266,
+                                           "Match":  "EXPOSE {p}"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1312,
+                                           "Match":  "EXPOSE 80"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1405,
+                                           "Match":  "if fw == \"fastapi\":"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1407,
+                                           "Match":  "if not re.search(r\"\\b(fastapi)\\b\", req_content, re.I):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1408,
+                                           "Match":  "extra.append(\"fastapi\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1409,
+                                           "Match":  "if not re.search(r\"\\b(uvicorn)\\b\", req_content, re.I):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1410,
+                                           "Match":  "extra.append(\"uvicorn\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1412,
+                                           "Match":  "probe = _fastapi_probe_snippet(entry)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1414,
+                                           "Match":  "elif fw == \"django\":"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1416,
+                                           "Match":  "if not re.search(r\"\\bdjango\\b\", req_content, re.I):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1417,
+                                           "Match":  "extra.append(\"django\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1418,
+                                           "Match":  "if not re.search(r\"\\bgunicorn\\b\", req_content, re.I):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1419,
+                                           "Match":  "extra.append(\"gunicorn\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1421,
+                                           "Match":  "wsgi_target = meta.get(\"django_wsgi\") or f\"{PROJECT_NAME}.wsgi:application\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1422,
+                                           "Match":  "cmd = f\u0027[\"gunicorn\", \"--bind\", \"0.0.0.0:{p}\", \"--workers\", \"3\", \"{wsgi_target}\"]\u0027"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1423,
+                                           "Match":  "elif fw == \"flask\":"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1425,
+                                           "Match":  "if not re.search(r\"\\bflask\\b\", req_content, re.I):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1426,
+                                           "Match":  "extra.append(\"flask\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1427,
+                                           "Match":  "if not re.search(r\"\\bgunicorn\\b\", req_content, re.I):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1428,
+                                           "Match":  "extra.append(\"gunicorn\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1430,
+                                           "Match":  "flask_app = meta.get(\"flask_app\") or \"app:app\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1431,
+                                           "Match":  "cmd = f\u0027[\"gunicorn\", \"--bind\", \"0.0.0.0:{p}\", \"--workers\", \"3\", \"{flask_app}\"]\u0027"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1434,
+                                           "Match":  "cmd = f\u0027[\"streamlit\", \"run\", \"{entry}\", \"--server.port={p}\", \"--server.address=0.0.0.0\"]\u0027"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1443,
+                                           "Match":  "f\"port = sys.argv[1] if len(sys.argv) \u003e 1 else \\\"{p}\\\"\\\\n\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1456,
+                                           "Match":  "db_name = Path(sqlite_file).name if sqlite_file else \"app.db\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1459,
+                                           "Match":  "f\"if [ -f {db_name} ]; then cp -n {db_name} /app/data/ 2\u003e/dev/null || true; \""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1460,
+                                           "Match":  "f\"ln -sf /app/data/{db_name} /app/{db_name} 2\u003e/dev/null || true; fi\\n\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1476,
+                                           "Match":  "PORT={p}"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1481,
+                                           "Match":  "EXPOSE {p}"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1486,
+                                           "Match":  "def _fastapi_probe_snippet(entry=None):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1503,
+                                           "Match":  "env_mod = os.environ.get(\"UVICORN_MODULE\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1530,
+                                           "Match":  "print(\"[_universal_start] No FastAPI/Starlette app found. Set UVICORN_MODULE=\u003cmod\u003e:\u003cvar\u003e\", file=sys.stderr)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1533,
+                                           "Match":  "os.execvp(sys.executable, [sys.executable, \"-m\", \"uvicorn\", found, \"--host\", os.environ.get(\"HOST\", \"0.0.0.0\"), \"--port\", str(os.environ.get(\"PORT\", \"8000\"))])"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1564,
+                                           "Match":  "db_name = Path(meta.get(\"sqlite_file\") or \"app.db\").name"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1567,
+                                           "Match":  "f\"if [ -f {db_name} ]; then cp -n {db_name} /app/data/ 2\u003e/dev/null || true; \""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1568,
+                                           "Match":  "f\"ln -sf /app/data/{db_name} /app/{db_name} 2\u003e/dev/null || true; fi \u0026\u0026 \""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1587,
+                                           "Match":  "EXPOSE {p}"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1608,
+                                           "Match":  "EXPOSE {p}"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1624,
+                                           "Match":  "EXPOSE {p}"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1638,
+                                           "Match":  "RUN apt-get update \u0026\u0026 apt-get install -y --no-install-recommends build-essential gcc libc6-dev libsqlite3-dev \u0026\u0026 rm -rf /var/lib/apt/lists/*"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1645,
+                                           "Match":  "RUN apt-get update \u0026\u0026 apt-get install -y --no-install-recommends ca-certificates libsqlite3-0 curl \u0026\u0026 rm -rf /var/lib/apt/lists/*"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1650,
+                                           "Match":  "EXPOSE {p}"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1668,
+                                           "Match":  "EXPOSE {p}"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1690,
+                                           "Match":  "EXPOSE {p}"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1723,
+                                           "Match":  "EXPOSE {p}"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1745,
+                                           "Match":  "EXPOSE {p}"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1756,
+                                           "Match":  "EXPOSE {p}"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1817,
+                                           "Match":  ".nuxt"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1852,
+                                           "Match":  "b_port = meta.get(\"backend_port\", 5000) or 5000"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1853,
+                                           "Match":  "f_port = meta.get(\"port\", 80) or 80"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1855,
+                                           "Match":  "db_name = meta.get(\"db_name\", PROJECT_NAME)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1856,
+                                           "Match":  "b_env_lines = [f\"      - PORT={b_port}\", \"      - HOST=0.0.0.0\"]"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1972,
+                                           "Match":  "- PORT={f_port}"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  1974,
+                                           "Match":  "- VITE_API_URL=http://localhost:${{BACKEND_PORT:-{b_port}}}"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2011,
+                                           "Match":  "port = meta.get(\"port\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2012,
+                                           "Match":  "env_lines = [f\"      - PORT={port}\", \"      - HOST=0.0.0.0\"] if port is not None else [\"      - HOST=0.0.0.0\"]"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2013,
+                                           "Match":  "db_name = meta.get(\"db_name\", \"app_db\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2021,
+                                           "Match":  "env_lines.append(f\"      - ConnectionStrings__DefaultConnection=server=db_mariadb;port=3306;database={db_name};user=app_user;password=${{MARIADB_PASSWORD}}\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2023,
+                                           "Match":  "env_lines.append(f\"      - ConnectionStrings__DefaultConnection=Host=db_postgres;Port=5432;Database={db_name};Username=app_user;Password=${{POSTGRES_PASSWORD}}\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2027,
+                                           "Match":  "env_lines.append(f\"      - SPRING_DATASOURCE_URL=jdbc:postgresql://db_postgres:5432/{db_name}\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2031,
+                                           "Match":  "env_lines.append(f\"      - SPRING_DATASOURCE_URL=jdbc:mariadb://db_mariadb:3306/{db_name}\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2035,
+                                           "Match":  "elif meta[\"stack\"] == \"python\" and meta.get(\"framework\") == \"django\":"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2037,
+                                           "Match":  "env_lines.append(f\"      - POSTGRES_DB={db_name}\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2041,
+                                           "Match":  "env_lines.append(\"      - POSTGRES_PORT=5432\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2050,
+                                           "Match":  "env_lines.append(f\"      - DATABASE_URL=sqlite:////app/data/{sqlite_name}\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2176,
+                                           "Match":  "db_name = meta.get(\"db_name\", \"app_db\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2189,
+                                           "Match":  "POSTGRES_DB: {db_name}"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2195,
+                                           "Match":  "test: [\"CMD-SHELL\", \"pg_isready -U app_user -d {db_name}\"]"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2202,
+                                           "Match":  "\"      - DB_HOST=db_postgres\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2203,
+                                           "Match":  "\"      - DB_PORT=5432\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2205,
+                                           "Match":  "\"      - PGPORT=5432\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2208,
+                                           "Match":  "f\"      - PGDATABASE={db_name}\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2209,
+                                           "Match":  "f\"      - DB_NAME={db_name}\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2212,
+                                           "Match":  "f\"      - DATABASE_URL=postgresql://app_user:${{POSTGRES_PASSWORD}}@db_postgres:5432/{db_name}\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2213,
+                                           "Match":  "f\"      - ConnectionStrings__DefaultConnection=Host=db_postgres;Port=5432;Database={db_name};Username=app_user;Password=${{POSTGRES_PASSWORD}};\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2214,
+                                           "Match":  "f\"      - ConnectionStrings__AppDbContext=Host=db_postgres;Port=5432;Database={db_name};Username=app_user;Password=${{POSTGRES_PASSWORD}};\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2215,
+                                           "Match":  "f\"      - ConnectionStrings__ApplicationDbContext=Host=db_postgres;Port=5432;Database={db_name};Username=app_user;Password=${{POSTGRES_PASSWORD}};\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2223,
+                                           "Match":  "db_name = meta.get(\"db_name\", \"app_db\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2239,
+                                           "Match":  "MARIADB_DATABASE: {db_name}"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2253,
+                                           "Match":  "\"      - MYSQL_PORT=3306\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2254,
+                                           "Match":  "\"      - DB_HOST=db_mariadb\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2255,
+                                           "Match":  "\"      - DB_PORT=3306\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2256,
+                                           "Match":  "f\"      - MYSQL_DATABASE={db_name}\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2257,
+                                           "Match":  "f\"      - DB_NAME={db_name}\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2262,
+                                           "Match":  "f\"      - DATABASE_URL=mysql://app_user:${{MARIADB_PASSWORD}}@db_mariadb:3306/{db_name}\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2263,
+                                           "Match":  "f\"      - ConnectionStrings__DefaultConnection=Server=db_mariadb;Port=3306;Database={db_name};User=app_user;Password=${{MARIADB_PASSWORD}};\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2264,
+                                           "Match":  "f\"      - ConnectionStrings__AppDbContext=Server=db_mariadb;Port=3306;Database={db_name};User=app_user;Password=${{MARIADB_PASSWORD}};\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2265,
+                                           "Match":  "f\"      - ConnectionStrings__ApplicationDbContext=Server=db_mariadb;Port=3306;Database={db_name};User=app_user;Password=${{MARIADB_PASSWORD}};\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2273,
+                                           "Match":  "db_name = meta.get(\"db_name\", \"app_db\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2294,
+                                           "Match":  "f\"      - MONGO_URI=mongodb://app_user:${{MONGODB_PASSWORD}}@db_mongo:27017/{db_name}?authSource=admin\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2295,
+                                           "Match":  "f\"      - MONGODB_URI=mongodb://app_user:${{MONGODB_PASSWORD}}@db_mongo:27017/{db_name}?authSource=admin\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2296,
+                                           "Match":  "f\"      - CONNECTION_STRING=mongodb://app_user:${{MONGODB_PASSWORD}}@db_mongo:27017/{db_name}?authSource=admin\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2297,
+                                           "Match":  "f\"      - MONGO_URL=mongodb://app_user:${{MONGODB_PASSWORD}}@db_mongo:27017/{db_name}?authSource=admin\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2298,
+                                           "Match":  "f\"      - MONGODB_URL=mongodb://app_user:${{MONGODB_PASSWORD}}@db_mongo:27017/{db_name}?authSource=admin\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2299,
+                                           "Match":  "f\"      - DATABASE_URL=mongodb://app_user:${{MONGODB_PASSWORD}}@db_mongo:27017/{db_name}?authSource=admin\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2300,
+                                           "Match":  "f\"      - DB_HOST=db_mongo\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2301,
+                                           "Match":  "f\"      - DB_PORT=27017\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2302,
+                                           "Match":  "f\"      - DB_NAME={db_name}\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2331,
+                                           "Match":  "\"      - REDIS_PORT=6379\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2333,
+                                           "Match":  "\"      - REDIS_URL=redis://:${REDIS_PASSWORD}@db_redis:6379/0\","
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2365,
+                                           "Match":  "current_host_port = existing.get(\"HOST_PORT\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2375,
+                                           "Match":  "warn(f\"Configured HOST_PORT={hp} is currently occupied by another container or process.\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2386,
+                                           "Match":  "assigned_port = _find_free_host_port(target, exclude_project=PROJECT_NAME)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2394,
+                                           "Match":  "current_backend_port = existing.get(\"BACKEND_PORT\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2402,
+                                           "Match":  "warn(f\"Configured BACKEND_PORT={bp} is currently occupied by another container or process.\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2429,
+                                           "Match":  "hp_lbl = f\"HOST_PORT={existing[\u0027HOST_PORT\u0027]}\" if \u0027HOST_PORT\u0027 in existing else \"CLI/Self-contained\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2430,
+                                           "Match":  "bp_lbl = f\", BACKEND_PORT={existing[\u0027BACKEND_PORT\u0027]}\" if \u0027BACKEND_PORT\u0027 in existing else \"\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2435,
+                                           "Match":  "lines = [f\"# {PROJECT_NAME} — copy to .env\", f\"HOST_PORT={meta_p}\"]"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2437,
+                                           "Match":  "lines.append(f\"BACKEND_PORT={meta.get(\u0027backend_port\u0027, 5000)}\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2477,
+                                           "Match":  "collided_port = int(m_port_err.group(1))"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2479,
+                                           "Match":  "new_port = _find_free_host_port(collided_port + 1, exclude_project=PROJECT_NAME)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2483,
+                                           "Match":  "txt = re.sub(r\"^HOST_PORT=.*$\", f\"HOST_PORT={new_port}\", txt, flags=re.M)"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2486,
+                                           "Match":  "log(f\"[i] Retrying launch with HOST_PORT={new_port}...\", \"34\")"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2563,
+                                           "Match":  "host_port = \"8080\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2564,
+                                           "Match":  "backend_port = \"5000\""
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2567,
+                                           "Match":  "if line.startswith(\"HOST_PORT=\"):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2568,
+                                           "Match":  "host_port = line.split(\"=\", 1)[1].strip()"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2569,
+                                           "Match":  "elif line.startswith(\"BACKEND_PORT=\"):"
+                                       },
+                                       {
+                                           "File":  "universal_docker.py",
+                                           "Line":  2570,
+                                           "Match":  "backend_port = line.split(\"=\", 1)[1].strip()"
+                                       }
+                                   ],
+    "DatabaseHints":  [
+                          {
+                              "File":  ".env.example",
+                              "Line":  3,
+                              "Match":  "postgres="
+                          },
+                          {
+                              "File":  ".env.example",
+                              "Line":  4,
+                              "Match":  "mariadb="
+                          },
+                          {
+                              "File":  ".env.example",
+                              "Line":  5,
+                              "Match":  "mongodb="
+                          },
+                          {
+                              "File":  ".env.example",
+                              "Line":  6,
+                              "Match":  "redis="
+                          },
+                          {
+                              "File":  "main.py",
+                              "Line":  6,
+                              "Match":  "import sqlite3"
+                          },
+                          {
+                              "File":  "main.py",
+                              "Line":  11,
+                              "Match":  "DB_PATH = os.getenv(\"DB_PATH\", \"/data/tasks.db\")"
+                          },
+                          {
+                              "File":  "main.py",
+                              "Line":  15,
+                              "Match":  "conn = sqlite3.connect(DB_PATH)"
+                          },
+                          {
+                              "File":  "main.py",
+                              "Line":  48,
+                              "Match":  "conn = sqlite3.connect(DB_PATH)"
+                          },
+                          {
+                              "File":  "main.py",
+                              "Line":  49,
+                              "Match":  "conn.row_factory = sqlite3.Row"
+                          },
+                          {
+                              "File":  "README.md",
+                              "Line":  6,
+                              "Match":  "- **Database**: SQLite"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  15,
+                              "Match":  "- Go: 1.21 - 1.24 (CGO auto-detection + libsqlite3-0 runtime installation)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  22,
+                              "Match":  "- PostgreSQL: 16-alpine (DATABASE_URL, PG* and DB_* environment suites, pg_isready healthcheck)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  23,
+                              "Match":  "- MySQL / MariaDB: 11.4 (DATABASE_URL, MYSQL_* and DB_* suites, schema auto-mount, lower-case-table-names=1)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  24,
+                              "Match":  "- MongoDB: 7-jammy (Dual MONGO_URI and MONGODB_URI, unauthenticated localhost admin ping)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  25,
+                              "Match":  "- Redis: 7-alpine (REDISCLI_AUTH + REDIS_* environment suite, process-safe auth ping)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  26,
+                              "Match":  "- SQLite: Embedded (Automated persistent Docker volume mount, root symlinks, SQLITE_PATH suite)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  120,
+                              "Match":  "def _sanitize_db_name(name: str) -\u003e str:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  346,
+                              "Match":  "native_pkgs = {\"psycopg2\", \"pillow\", \"cryptography\", \"pandas\", \"numpy\", \"cffi\", \"lxml\", \"scipy\", \"mysqlclient\", \"xgboost\", \"scikit-learn\", \"opencv-python\", \"opencv-python-headless\", \"torch\", \"lightgbm\"}"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  392,
+                              "Match":  "needs_cgo = bool(re.search(r\"(go-sqlite3|mattn/go-sqlite3)\", go_text, re.I))"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  457,
+                              "Match":  "meta[\"databases\"], meta[\"db_name\"], meta[\"db_init_sql\"], meta[\"sqlite_file\"] = _detect_databases_accurately(files, names)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  495,
+                              "Match":  "if any(k in pkg_txt for k in [\"express\", \"fastify\", \"koa\", \"nest\", \"mongoose\", \"pg\", \"typeorm\"]):"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  520,
+                              "Match":  "meta[\"db_name\"] = b_meta.get(\"db_name\", PROJECT_NAME)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  522,
+                              "Match":  "meta[\"sqlite_file\"] = b_meta.get(\"sqlite_file\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  561,
+                              "Match":  "\"databases\": [], \"db_name\": \"app_db\", \"db_init_sql\": None, \"sqlite_file\": None"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  781,
+                              "Match":  "raw_db_name = None"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  783,
+                              "Match":  "sqlite_file = None"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  825,
+                              "Match":  "if m_db and not raw_db_name:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  826,
+                              "Match":  "raw_db_name = m_db.group(1)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  830,
+                              "Match":  "m_pg = re.search(r\"(?:DATABASE_URL|POSTGRES_URL)\\s*=\\s*[\u0027\\\"]?postgres(?:ql)?://[^/]+/([a-zA-Z0-9_-]+)\", env_text, re.I)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  832,
+                              "Match":  "dbs.add(\"postgres\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  833,
+                              "Match":  "if not raw_db_name:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  834,
+                              "Match":  "raw_db_name = m_pg.group(1)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  835,
+                              "Match":  "m_my = re.search(r\"(?:DATABASE_URL|MYSQL_URL)\\s*=\\s*[\u0027\\\"]?mysql://[^/]+/([a-zA-Z0-9_-]+)\", env_text, re.I)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  837,
+                              "Match":  "dbs.add(\"mariadb\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  838,
+                              "Match":  "if not raw_db_name:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  839,
+                              "Match":  "raw_db_name = m_my.group(1)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  840,
+                              "Match":  "m_mg = re.search(r\"(?:MONGODB_URI|MONGO_URI)\\s*=\\s*[\u0027\\\"]?mongodb(?:\\+srv)?://[^/]+/([a-zA-Z0-9_-]+)\", env_text, re.I)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  842,
+                              "Match":  "dbs.add(\"mongodb\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  843,
+                              "Match":  "if not raw_db_name:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  844,
+                              "Match":  "raw_db_name = m_mg.group(1)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  845,
+                              "Match":  "if not raw_db_name:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  846,
+                              "Match":  "m_named = re.search(r\"^\\s*(?:POSTGRES_DB|MYSQL_DATABASE|MARIADB_DATABASE|DB_NAME)\\s*=\\s*[\u0027\\\"]?([a-zA-Z0-9_-]+)\", env_text, re.M | re.I)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  848,
+                              "Match":  "raw_db_name = m_named.group(1)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  852,
+                              "Match":  "# PostgreSQL"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  853,
+                              "Match":  "if re.search(r\"(psycopg2|psycopg|asyncpg|npgsql|postgresql|jdbc:postgresql|pg_dump|\\\"pg\\\"|\\\"postgres\\\"|tokio-postgres|jackc/pgx|lib/pq)\", manifests, re.I):"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  854,
+                              "Match":  "dbs.add(\"postgres\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  856,
+                              "Match":  "# MySQL / MariaDB"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  857,
+                              "Match":  "if re.search(r\"(mysqlclient|pymysql|mariadb|mysql2|jdbc:mysql|go-sql-driver/mysql|pomelo|mysqlconnector|mysql\\.data|port=3306)\", manifests, re.I):"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  858,
+                              "Match":  "dbs.add(\"mariadb\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  860,
+                              "Match":  "# MongoDB"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  861,
+                              "Match":  "if re.search(r\"(pymongo|motor|mongoose|mongodb\\.driver|mongo-driver|spring-boot-starter-data-mongodb)\", manifests, re.I):"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  862,
+                              "Match":  "dbs.add(\"mongodb\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  864,
+                              "Match":  "# Redis"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  865,
+                              "Match":  "if re.search(r\"(redis|ioredis|go-redis|spring-boot-starter-data-redis|predis|stackexchange\\.redis)\", manifests, re.I):"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  866,
+                              "Match":  "dbs.add(\"redis\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  868,
+                              "Match":  "# SQLite"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  870,
+                              "Match":  "if f.suffix in {\".db\", \".sqlite\", \".sqlite3\"}:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  871,
+                              "Match":  "dbs.add(\"sqlite\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  873,
+                              "Match":  "sqlite_file = f.relative_to(ROOT).as_posix()"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  875,
+                              "Match":  "sqlite_file = f.name"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  878,
+                              "Match":  "if not sqlite_file and (re.search(r\"(import\\s+sqlite3|sqlite3|better-sqlite3|microsoft\\.entityframeworkcore\\.sqlite)\", manifests)):"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  879,
+                              "Match":  "dbs.add(\"sqlite\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  900,
+                              "Match":  "mysql_signals = 0"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  902,
+                              "Match":  "mysql_pattern = re.compile(r\"\\b(?:engine\\s*=\\s*(?:innodb|myisam|memory|aria)|auto_increment|utf8mb4_|latin1_swedish_ci)\\b|LOCK\\s+TABLES\", re.I)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  908,
+                              "Match":  "if mysql_pattern.search(sql_text):"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  909,
+                              "Match":  "mysql_signals += 1"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  916,
+                              "Match":  "if m_db and not raw_db_name:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  917,
+                              "Match":  "raw_db_name = m_db.group(1)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  921,
+                              "Match":  "if not raw_db_name and not is_generic:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  922,
+                              "Match":  "raw_db_name = f.stem"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  924,
+                              "Match":  "if \"mariadb\" not in dbs and \"postgres\" not in dbs:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  925,
+                              "Match":  "if pg_signals \u003e mysql_signals:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  926,
+                              "Match":  "dbs.add(\"postgres\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  928,
+                              "Match":  "dbs.add(\"mariadb\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  934,
+                              "Match":  "if re.search(r\"(pdo_mysql|mysql:|mysqli|mysqli_connect|mysql_connect)\", php_text, re.I):"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  935,
+                              "Match":  "dbs.add(\"mariadb\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  936,
+                              "Match":  "if not raw_db_name:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  939,
+                              "Match":  "m_db = re.search(r\"new\\s+mysqli\\s*\\(\\s*[^,]+,\\s*[^,]+,\\s*[^,]+,\\s*[\u0027\\\"]([a-zA-Z0-9_-]+)[\u0027\\\"]\", php_text, re.I)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  941,
+                              "Match":  "m_db = re.search(r\"mysqli_connect\\s*\\(\\s*[^,]+,\\s*[^,]+,\\s*[^,]+,\\s*[\u0027\\\"]([a-zA-Z0-9_-]+)[\u0027\\\"]\", php_text, re.I)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  943,
+                              "Match":  "m_db = re.search(r\"mysql_select_db\\s*\\(\\s*[\u0027\\\"]([a-zA-Z0-9_-]+)[\u0027\\\"]\", php_text, re.I)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  945,
+                              "Match":  "m_db = re.search(r\"define\\s*\\(\\s*[\u0027\\\"]DB_NAME[\u0027\\\"]\\s*,\\s*[\u0027\\\"]([a-zA-Z0-9_-]+)[\u0027\\\"]\", php_text, re.I)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  947,
+                              "Match":  "raw_db_name = m_db.group(1)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  951,
+                              "Match":  "if f.suffix == \".py\" and not raw_db_name:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  957,
+                              "Match":  "raw_db_name = m_db.group(1)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  961,
+                              "Match":  "if f.suffix in {\".js\", \".ts\"} and not raw_db_name:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  965,
+                              "Match":  "raw_db_name = m_db.group(1)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  967,
+                              "Match":  "final_db_name = _sanitize_db_name(raw_db_name if raw_db_name else PROJECT_NAME)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  968,
+                              "Match":  "return sorted(dbs), final_db_name, db_init_sql, sqlite_file"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  977,
+                              "Match":  "if meta.get(\"stack\") != \"php\" or \"mariadb\" not in meta.get(\"databases\", []):"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  980,
+                              "Match":  "db_name = meta.get(\"db_name\", \"app_db\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  990,
+                              "Match":  "if \"getenv(\u0027DB_HOST\u0027)\" in content or \u0027getenv(\"DB_HOST\")\u0027 in content:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  993,
+                              "Match":  "# Look for hardcoded mysqli: $conn = new mysqli(\"localhost\", ...)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  994,
+                              "Match":  "m_mysqli = re.search(r\u0027(?:\\$(\\w+)\\s*=\\s*)?new\\s+mysqli\\s*\\(\\s*[\"\\\u0027]localhost[\"\\\u0027]\\s*,\\s*[\"\\\u0027]([^\"\\\u0027]*)[\"\\\u0027]\\s*,\\s*[\"\\\u0027]([^\"\\\u0027]*)[\"\\\u0027]\\s*,\\s*[\"\\\u0027]([^\"\\\u0027]*)[\"\\\u0027]\\s*\\)\u0027, content)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  995,
+                              "Match":  "if m_mysqli:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  996,
+                              "Match":  "var_name = m_mysqli.group(1) or \"conn\""
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  997,
+                              "Match":  "orig_user = m_mysqli.group(2) or \"root\""
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  998,
+                              "Match":  "orig_pass = m_mysqli.group(3) or \"\""
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  999,
+                              "Match":  "orig_db = m_mysqli.group(4) or db_name"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1006,
+                              "Match":  "f\"$db_host = getenv(\u0027DB_HOST\u0027) ?: (getenv(\u0027MYSQL_HOST\u0027) ?: \u0027localhost\u0027);\\n\""
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1007,
+                              "Match":  "f\"$db_user = getenv(\u0027DB_USER\u0027) ?: (getenv(\u0027MYSQL_USER\u0027) ?: \u0027{orig_user}\u0027);\\n\""
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1008,
+                              "Match":  "f\"$db_pass = getenv(\u0027DB_PASSWORD\u0027) !== false ? getenv(\u0027DB_PASSWORD\u0027) : (getenv(\u0027MYSQL_PASSWORD\u0027) !== false ? getenv(\u0027MYSQL_PASSWORD\u0027) : \u0027{orig_pass}\u0027);\\n\""
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1009,
+                              "Match":  "f\"$db_name = getenv(\u0027DB_NAME\u0027) ?: (getenv(\u0027MYSQL_DATABASE\u0027) ?: \u0027{orig_db}\u0027);\\n\""
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1010,
+                              "Match":  "f\"$db_port = (int)(getenv(\u0027DB_PORT\u0027) ?: (getenv(\u0027MYSQL_PORT\u0027) ?: 3306));\\n\""
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1011,
+                              "Match":  "f\"${var_name} = new mysqli($db_host, $db_user, $db_pass, $db_name, $db_port)\""
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1013,
+                              "Match":  "new_content = content[:m_mysqli.start()] + replacement + content[m_mysqli.end():]"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1333,
+                              "Match":  "# Fix yanked mysql-connector-python versions: 8.0.6 to 8.0.22 (Oracle deleted these from PyPI)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1334,
+                              "Match":  "if re.match(r\"^mysql-connector-python==8\\.0\\.(?:[6-9]|1[0-9]|2[0-2])\\b\", trimmed, re.I):"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1335,
+                              "Match":  "trimmed = \"mysql-connector-python\u003e=8.0.23\""
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1351,
+                              "Match":  "sqlite_file = meta.get(\"sqlite_file\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1356,
+                              "Match":  "if build_tools or \"postgres\" in meta[\"databases\"]:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1454,
+                              "Match":  "sqlite_prep = \"\""
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1455,
+                              "Match":  "if \"sqlite\" in meta[\"databases\"]:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1456,
+                              "Match":  "db_name = Path(sqlite_file).name if sqlite_file else \"app.db\""
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1457,
+                              "Match":  "sqlite_prep = ("
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1459,
+                              "Match":  "f\"if [ -f {db_name} ]; then cp -n {db_name} /app/data/ 2\u003e/dev/null || true; \""
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1460,
+                              "Match":  "f\"ln -sf /app/data/{db_name} /app/{db_name} 2\u003e/dev/null || true; fi\\n\""
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1479,
+                              "Match":  "{sqlite_prep}{probe}{probe_py}RUN useradd --create-home --uid 1001 appuser \u0026\u0026 chown -R appuser:appuser /app"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1562,
+                              "Match":  "sqlite_prep = \"\""
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1563,
+                              "Match":  "if \"sqlite\" in meta[\"databases\"]:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1564,
+                              "Match":  "db_name = Path(meta.get(\"sqlite_file\") or \"app.db\").name"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1565,
+                              "Match":  "sqlite_prep = ("
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1567,
+                              "Match":  "f\"if [ -f {db_name} ]; then cp -n {db_name} /app/data/ 2\u003e/dev/null || true; \""
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1568,
+                              "Match":  "f\"ln -sf /app/data/{db_name} /app/{db_name} 2\u003e/dev/null || true; fi \u0026\u0026 \""
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1586,
+                              "Match":  "{sqlite_prep}USER appuser"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1638,
+                              "Match":  "RUN apt-get update \u0026\u0026 apt-get install -y --no-install-recommends build-essential gcc libc6-dev libsqlite3-dev \u0026\u0026 rm -rf /var/lib/apt/lists/*"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1645,
+                              "Match":  "RUN apt-get update \u0026\u0026 apt-get install -y --no-install-recommends ca-certificates libsqlite3-0 curl \u0026\u0026 rm -rf /var/lib/apt/lists/*"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1705,
+                              "Match":  "if \"mariadb\" in dbs or \"mysql\" in dbs:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1706,
+                              "Match":  "db_exts.append(\"RUN docker-php-ext-install pdo pdo_mysql mysqli\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1707,
+                              "Match":  "if \"postgres\" in dbs:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1855,
+                              "Match":  "db_name = meta.get(\"db_name\", PROJECT_NAME)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1860,
+                              "Match":  "if db == \"sqlite\":"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1863,
+                              "Match":  "\"postgres\": lambda: _postgres_service(meta),"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1864,
+                              "Match":  "\"mariadb\": lambda: _mariadb_service(meta),"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1865,
+                              "Match":  "\"mongodb\": lambda: _mongo_service(meta),"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  1866,
+                              "Match":  "\"redis\": lambda: _redis_service(meta)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2013,
+                              "Match":  "db_name = meta.get(\"db_name\", \"app_db\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2020,
+                              "Match":  "if \"mariadb\" in meta[\"databases\"]:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2021,
+                              "Match":  "env_lines.append(f\"      - ConnectionStrings__DefaultConnection=server=db_mariadb;port=3306;database={db_name};user=app_user;password=${{MARIADB_PASSWORD}}\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2022,
+                              "Match":  "elif \"postgres\" in meta[\"databases\"]:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2023,
+                              "Match":  "env_lines.append(f\"      - ConnectionStrings__DefaultConnection=Host=db_postgres;Port=5432;Database={db_name};Username=app_user;Password=${{POSTGRES_PASSWORD}}\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2026,
+                              "Match":  "if \"postgres\" in meta[\"databases\"]:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2027,
+                              "Match":  "env_lines.append(f\"      - SPRING_DATASOURCE_URL=jdbc:postgresql://db_postgres:5432/{db_name}\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2029,
+                              "Match":  "env_lines.append(\"      - SPRING_DATASOURCE_PASSWORD=${POSTGRES_PASSWORD}\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2030,
+                              "Match":  "elif \"mariadb\" in meta[\"databases\"]:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2031,
+                              "Match":  "env_lines.append(f\"      - SPRING_DATASOURCE_URL=jdbc:mariadb://db_mariadb:3306/{db_name}\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2033,
+                              "Match":  "env_lines.append(\"      - SPRING_DATASOURCE_PASSWORD=${MARIADB_PASSWORD}\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2036,
+                              "Match":  "if \"postgres\" in meta[\"databases\"]:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2037,
+                              "Match":  "env_lines.append(f\"      - POSTGRES_DB={db_name}\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2038,
+                              "Match":  "env_lines.append(\"      - POSTGRES_USER=app_user\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2039,
+                              "Match":  "env_lines.append(\"      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2040,
+                              "Match":  "env_lines.append(\"      - POSTGRES_HOST=db_postgres\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2041,
+                              "Match":  "env_lines.append(\"      - POSTGRES_PORT=5432\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2044,
+                              "Match":  "has_sqlite = \"sqlite\" in meta[\"databases\"]"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2046,
+                              "Match":  "if has_sqlite:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2047,
+                              "Match":  "sqlite_name = Path(meta.get(\"sqlite_file\") or \"app.db\").name"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2048,
+                              "Match":  "env_lines.append(f\"      - SQLITE_PATH=/app/data/{sqlite_name}\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2049,
+                              "Match":  "env_lines.append(f\"      - SQLITE_DATABASE=/app/data/{sqlite_name}\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2050,
+                              "Match":  "env_lines.append(f\"      - DATABASE_URL=sqlite:////app/data/{sqlite_name}\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2053,
+                              "Match":  "if db == \"sqlite\":"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2056,
+                              "Match":  "\"postgres\": lambda: _postgres_service(meta),"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2057,
+                              "Match":  "\"mariadb\": lambda: _mariadb_service(meta),"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2058,
+                              "Match":  "\"mongodb\": lambda: _mongo_service(meta),"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2059,
+                              "Match":  "\"redis\": lambda: _redis_service(meta)"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2077,
+                              "Match":  "if has_sqlite:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2078,
+                              "Match":  "web_volumes_block = \"    volumes:\\n      - sqlite_data:/app/data\\n\""
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2079,
+                              "Match":  "if \"sqlite_data\" not in volumes:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2080,
+                              "Match":  "volumes.append(\"sqlite_data\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2175,
+                              "Match":  "def _postgres_service(meta):"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2176,
+                              "Match":  "db_name = meta.get(\"db_name\", \"app_db\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2182,
+                              "Match":  "f\"\"\"  db_postgres:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2183,
+                              "Match":  "image: postgres:16-alpine"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2184,
+                              "Match":  "container_name: {PROJECT_NAME}_db_postgres"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2189,
+                              "Match":  "POSTGRES_DB: {db_name}"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2190,
+                              "Match":  "POSTGRES_USER: app_user"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2191,
+                              "Match":  "POSTGRES_PASSWORD: ${{POSTGRES_PASSWORD}}"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2193,
+                              "Match":  "- postgres_data:/var/lib/postgresql/data{init_vol}"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2195,
+                              "Match":  "test: [\"CMD-SHELL\", \"pg_isready -U app_user -d {db_name}\"]"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2202,
+                              "Match":  "\"      - DB_HOST=db_postgres\","
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2203,
+                              "Match":  "\"      - DB_PORT=5432\","
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2204,
+                              "Match":  "\"      - PGHOST=db_postgres\","
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2207,
+                              "Match":  "\"      - PGPASSWORD=${POSTGRES_PASSWORD}\","
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2208,
+                              "Match":  "f\"      - PGDATABASE={db_name}\","
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2209,
+                              "Match":  "f\"      - DB_NAME={db_name}\","
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2211,
+                              "Match":  "\"      - DB_PASSWORD=${POSTGRES_PASSWORD}\","
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2212,
+                              "Match":  "f\"      - DATABASE_URL=postgresql://app_user:${{POSTGRES_PASSWORD}}@db_postgres:5432/{db_name}\","
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2213,
+                              "Match":  "f\"      - ConnectionStrings__DefaultConnection=Host=db_postgres;Port=5432;Database={db_name};Username=app_user;Password=${{POSTGRES_PASSWORD}};\","
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2214,
+                              "Match":  "f\"      - ConnectionStrings__AppDbContext=Host=db_postgres;Port=5432;Database={db_name};Username=app_user;Password=${{POSTGRES_PASSWORD}};\","
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2215,
+                              "Match":  "f\"      - ConnectionStrings__ApplicationDbContext=Host=db_postgres;Port=5432;Database={db_name};Username=app_user;Password=${{POSTGRES_PASSWORD}};\","
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2217,
+                              "Match":  "\"postgres_data\","
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2218,
+                              "Match":  "\"db_postgres\","
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2222,
+                              "Match":  "def _mariadb_service(meta):"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2223,
+                              "Match":  "db_name = meta.get(\"db_name\", \"app_db\")"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2230,
+                              "Match":  "f\"\"\"  db_mariadb:"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2231,
+                              "Match":  "image: mariadb:11.4"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2232,
+                              "Match":  "container_name: {PROJECT_NAME}_db_mariadb"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2238,
+                              "Match":  "MARIADB_ROOT_PASSWORD: ${{MARIADB_ROOT_PASSWORD}}"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2239,
+                              "Match":  "MARIADB_DATABASE: {db_name}"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2240,
+                              "Match":  "MARIADB_USER: app_user"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2241,
+                              "Match":  "MARIADB_PASSWORD: ${{MARIADB_PASSWORD}}"
+                          },
+                          {
+                              "File":  "universal_docker.py",
+                              "Line":  2243,
+                              "Match":  "- mariadb_data:/var/lib/mysql{init_vol}"
+                          }
+                      ],
+    "StartupHints":  [
+                         {
+                             "File":  "README.md",
+                             "Line":  5,
+                             "Match":  "- **Stack**: Python 3.11 (FastAPI + Uvicorn)"
+                         },
+                         {
+                             "File":  "README.md",
+                             "Line":  13,
+                             "Match":  "uvicorn main:app --host 0.0.0.0 --port 8001"
+                         },
+                         {
+                             "File":  "README.md",
+                             "Line":  25,
+                             "Match":  "CMD [\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8001\"]"
+                         },
+                         {
+                             "File":  "requirements.docker.txt",
+                             "Line":  2,
+                             "Match":  "uvicorn==0.31.0"
+                         },
+                         {
+                             "File":  "requirements.txt",
+                             "Line":  2,
+                             "Match":  "uvicorn==0.31.0"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  11,
+                             "Match":  "- Python: 3.10 - 3.13 (Multi-stage builder -\u003e slim runtime, FastAPI/Gunicorn/Django/Flask/Streamlit/Generic)"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  696,
+                             "Match":  "if re.search(r\u0027^(fastapi|uvicorn)\\b\u0027, req_text, re.M | re.I):"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1140,
+                             "Match":  "legacy_cmd = \u0027CMD [\"sh\", \"-c\", \"exe=$(find bin -name \\\u0027*.exe\\\u0027 | head -n 1); if [ -n \\\\\"$exe\\\\\" ]; then exec mono \\\\\"$exe\\\\\"; else echo \\\u0027Build complete\\\u0027; fi\"]\u0027"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1144,
+                             "Match":  "legacy_cmd = f\u0027CMD [\"sh\", \"-c\", \"if command -v xsp4 \u003e/dev/null 2\u003e\u00261; then exec xsp4 --port {p} --nonstop; else echo \\\u0027Legacy ASP.NET Web App build complete\\\u0027; sleep infinity; fi\"]\u0027"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1176,
+                             "Match":  "{expose_line}{env_port}ENTRYPOINT [\"sh\", \"-c\", \"if [ -f \u0027{dll}\u0027 ]; then exec dotnet \u0027{dll}\u0027; else target=$(find . -maxdepth 1 -name \u0027*.dll\u0027 ! -name \u0027Microsoft.*\u0027 ! -name \u0027System.*\u0027 ! -name \u0027Pomelo.*\u0027 | head -n 1); if [ -z \\\\\"$target\\\\\" ]; then echo \u0027No DLL found\u0027; exit 1; fi; exec dotnet \\\\\"$target\\\\\"; fi\"]"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1194,
+                             "Match":  "build_step = \"RUN pnpm run build\" if meta[\"has_build\"] else \"\""
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1204,
+                             "Match":  "build_step = \"RUN npm run build\" if meta[\"has_build\"] else \"\""
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1244,
+                             "Match":  "CMD [\"sh\", \"-c\", \"if [ -f server.js ]; then exec node server.js; elif [ -f .next/standalone/server.js ]; then exec node .next/standalone/server.js; else exec npm start; fi\"]"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1281,
+                             "Match":  "build_step = \"RUN pnpm run build\""
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1287,
+                             "Match":  "build_step = \"RUN npm run build\""
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1313,
+                             "Match":  "CMD [\"nginx\", \"-g\", \"daemon off;\"]"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1409,
+                             "Match":  "if not re.search(r\"\\b(uvicorn)\\b\", req_content, re.I):"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1410,
+                             "Match":  "extra.append(\"uvicorn\")"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1418,
+                             "Match":  "if not re.search(r\"\\bgunicorn\\b\", req_content, re.I):"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1419,
+                             "Match":  "extra.append(\"gunicorn\")"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1422,
+                             "Match":  "cmd = f\u0027[\"gunicorn\", \"--bind\", \"0.0.0.0:{p}\", \"--workers\", \"3\", \"{wsgi_target}\"]\u0027"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1427,
+                             "Match":  "if not re.search(r\"\\bgunicorn\\b\", req_content, re.I):"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1428,
+                             "Match":  "extra.append(\"gunicorn\")"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1431,
+                             "Match":  "cmd = f\u0027[\"gunicorn\", \"--bind\", \"0.0.0.0:{p}\", \"--workers\", \"3\", \"{flask_app}\"]\u0027"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1503,
+                             "Match":  "env_mod = os.environ.get(\"UVICORN_MODULE\")"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1530,
+                             "Match":  "print(\"[_universal_start] No FastAPI/Starlette app found. Set UVICORN_MODULE=\u003cmod\u003e:\u003cvar\u003e\", file=sys.stderr)"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1533,
+                             "Match":  "os.execvp(sys.executable, [sys.executable, \"-m\", \"uvicorn\", found, \"--host\", os.environ.get(\"HOST\", \"0.0.0.0\"), \"--port\", str(os.environ.get(\"PORT\", \"8000\"))])"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1553,
+                             "Match":  "CMD [\"./gradlew\", \"assembleDebug\", \"--no-daemon\", \"--stacktrace\"]"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1588,
+                             "Match":  "ENTRYPOINT [\"sh\", \"-c\", \"main_cls=$(find bin -name \u0027Main.class\u0027 | sed \u0027s|bin/||;s|\\\\\\\\.class||;s|/|.|g\u0027 | head -n 1); if [ -n \\\\\"$main_cls\\\\\" ]; then exec java -cp \u0027bin:lib/*:.\u0027 \\\\\"$main_cls\\\\\"; else target=$(find . -name \u0027*.jar\u0027 ! -name \u0027*-sources.jar\u0027 | head -n 1); if [ -n \\\\\"$target\\\\\" ]; then exec java -jar \\\\\"$target\\\\\"; else exec java -cp \u0027bin:lib/*:.\u0027 Main; fi; fi\"]"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1609,
+                             "Match":  "ENTRYPOINT [\"sh\", \"-c\", \"if [ -f app.jar ]; then exec java -jar app.jar; else exec java $(find . -maxdepth 2 -name \u0027*.jar\u0027 ! -name \u0027*-sources.jar\u0027 | head -n 1); fi\"]"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1625,
+                             "Match":  "ENTRYPOINT [\"sh\", \"-c\", \"if [ -f app.jar ]; then exec java -jar app.jar; else exec java $(find . -maxdepth 2 -name \u0027*.jar\u0027 ! -name \u0027*-sources.jar\u0027 | head -n 1); fi\"]"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1651,
+                             "Match":  "CMD [\"/app/server\"]"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1669,
+                             "Match":  "CMD [\"/app/server\"]"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1691,
+                             "Match":  "CMD [\"/app/server\"]"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1746,
+                             "Match":  "CMD [\"bundle\", \"exec\", \"rackup\", \"-o\", \"0.0.0.0\", \"-p\", \"{p}\"]"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1757,
+                             "Match":  "CMD [\"nginx\", \"-g\", \"daemon off;\"]"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  1798,
+                             "Match":  "# Node.js projects often use bin/ (e.g. bin/www) as their primary runtime entrypoint"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  2180,
+                             "Match":  "init_vol = f\"\\n      - ./{sql_path}:/docker-entrypoint-initdb.d/01_init.sql:ro\""
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  2227,
+                             "Match":  "init_vol = f\"\\n      - ./{sql_path}:/docker-entrypoint-initdb.d/01_init.sql:ro\""
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  2658,
+                             "Match":  "print(f\"[*] Entrypoint   : {meta[\u0027entry\u0027]}\")"
+                         },
+                         {
+                             "File":  "universal_docker.py",
+                             "Line":  2684,
+                             "Match":  "if __name__ == \"__main__\":"
+                         },
+                         {
+                             "File":  "prom-grafana\\auto_monitoring.py",
+                             "Line":  19,
+                             "Match":  "if __name__ == \"__main__\":"
+                         },
+                         {
+                             "File":  "prom-grafana\\monitoring_cli.py",
+                             "Line":  568,
+                             "Match":  "if __name__ == \"__main__\":"
+                         },
+                         {
+                             "File":  "prom-grafana\\run_tests.py",
+                             "Line":  44,
+                             "Match":  "if __name__ == \"__main__\":"
+                         },
+                         {
+                             "File":  "prom-grafana\\monitoring_core\\detector.py",
+                             "Line":  311,
+                             "Match":  "\"\"\"Fully detect project architecture, language, database, port, and entrypoints with confidence scoring.\"\"\""
+                         },
+                         {
+                             "File":  "prom-grafana\\tests\\test_detector.py",
+                             "Line":  72,
+                             "Match":  "if __name__ == \u0027__main__\u0027:"
+                         },
+                         {
+                             "File":  "prom-grafana\\tests\\test_detector.py",
+                             "Line":  73,
+                             "Match":  "app.run(host=\u00270.0.0.0\u0027, port=5000)"
+                         },
+                         {
+                             "File":  "prom-grafana\\tests\\test_detector.py",
+                             "Line":  85,
+                             "Match":  "(proj / \"requirements.txt\").write_text(\"fastapi==0.100.0\\nuvicorn==0.22.0\\npsycopg2-binary\\n\")"
+                         },
+                         {
+                             "File":  "prom-grafana\\tests\\test_detector.py",
+                             "Line":  88,
+                             "Match":  "import uvicorn"
+                         },
+                         {
+                             "File":  "prom-grafana\\tests\\test_detector.py",
+                             "Line":  90,
+                             "Match":  "if __name__ == \u0027__main__\u0027:"
+                         },
+                         {
+                             "File":  "prom-grafana\\tests\\test_detector.py",
+                             "Line":  91,
+                             "Match":  "uvicorn.run(app, host=\u00270.0.0.0\u0027, port=8000)"
+                         },
+                         {
+                             "File":  "prom-grafana\\tests\\test_detector.py",
+                             "Line":  172,
+                             "Match":  "if __name__ == \"__main__\":"
+                         },
+                         {
+                             "File":  "prom-grafana\\tests\\test_e2e.py",
+                             "Line":  48,
+                             "Match":  "if __name__ == \u0027__main__\u0027:"
+                         },
+                         {
+                             "File":  "prom-grafana\\tests\\test_e2e.py",
+                             "Line":  49,
+                             "Match":  "app.run(host=\u00270.0.0.0\u0027, port=5000)"
+                         },
+                         {
+                             "File":  "prom-grafana\\tests\\test_e2e.py",
+                             "Line":  88,
+                             "Match":  "if __name__ == \"__main__\":"
+                         },
+                         {
+                             "File":  "prom-grafana\\tests\\test_infra.py",
+                             "Line":  120,
+                             "Match":  "if __name__ == \"__main__\":"
+                         },
+                         {
+                             "File":  "prom-grafana\\tests\\test_injector.py",
+                             "Line":  44,
+                             "Match":  "if __name__ == \u0027__main__\u0027:"
+                         },
+                         {
+                             "File":  "prom-grafana\\tests\\test_injector.py",
+                             "Line":  45,
+                             "Match":  "app.run(port=5000)"
+                         },
+                         {
+                             "File":  "prom-grafana\\tests\\test_injector.py",
+                             "Line":  168,
+                             "Match":  "if __name__ == \"__main__\":"
+                         },
+                         {
+                             "File":  "prom-grafana\\tests\\test_telemetry.py",
+                             "Line":  52,
+                             "Match":  "if __name__ == \"__main__\":"
+                         }
+                     ],
+    "EnvironmentReferences":  [
+                                  {
+                                      "File":  "main.py",
+                                      "Line":  11
+                                  },
+                                  {
+                                      "File":  "universal_docker.py",
+                                      "Line":  22
+                                  },
+                                  {
+                                      "File":  "universal_docker.py",
+                                      "Line":  23
+                                  },
+                                  {
+                                      "File":  "universal_docker.py",
+                                      "Line":  830
+                                  },
+                                  {
+                                      "File":  "universal_docker.py",
+                                      "Line":  835
+                                  },
+                                  {
+                                      "File":  "universal_docker.py",
+                                      "Line":  2050
+                                  },
+                                  {
+                                      "File":  "universal_docker.py",
+                                      "Line":  2212
+                                  },
+                                  {
+                                      "File":  "universal_docker.py",
+                                      "Line":  2262
+                                  },
+                                  {
+                                      "File":  "universal_docker.py",
+                                      "Line":  2299
+                                  },
+                                  {
+                                      "File":  "universal_docker.py",
+                                      "Line":  2333
+                                  },
+                                  {
+                                      "File":  "universal_docker.py",
+                                      "Line":  2485
+                                  },
+                                  {
+                                      "File":  "prom-grafana\\monitoring_core\\infra.py",
+                                      "Line":  35
+                                  },
+                                  {
+                                      "File":  "prom-grafana\\tests\\test_detector.py",
+                                      "Line":  38
+                                  }
+                              ]
+}

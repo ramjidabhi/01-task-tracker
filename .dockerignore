@@ -1,0 +1,13 @@
+.git
+.gitignore
+.env
+.env.example
+__pycache__
+*.pyc
+prom-grafana/
+project-audit/
+universal_docker.py
+requirements.docker.txt
+README.md
+Dockerfile
+docker-compose.yml

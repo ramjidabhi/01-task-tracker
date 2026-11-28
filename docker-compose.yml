@@ -1,0 +1,14 @@
+services:
+  task-tracker:
+    build: .
+    container_name: task-tracker-app
+    ports:
+      - "${HOST_PORT:-5002}:8001"
+    environment:
+      - DB_PATH=/data/tasks.db
+    volumes:
+      - task_data:/data
+    restart: unless-stopped
+
+volumes:
+  task_data:

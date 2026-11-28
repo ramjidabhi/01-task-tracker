@@ -1,0 +1,11 @@
+[
+  {
+    "targets": [
+      "http://host.docker.internal:5009/api/health"
+    ],
+    "labels": {
+      "app": "incident-monitor-typescript-dynamodb",
+      "job": "incident-monitor-typescript-dynamodb"
+    }
+  }
+]

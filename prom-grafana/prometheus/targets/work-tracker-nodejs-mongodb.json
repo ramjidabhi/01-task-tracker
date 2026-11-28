@@ -1,0 +1,13 @@
+[
+  {
+    "targets": [
+      "host.docker.internal:5002"
+    ],
+    "labels": {
+      "app": "work-tracker-nodejs-mongodb",
+      "job": "work-tracker-nodejs-mongodb",
+      "language": "node.js",
+      "database": "mongodb"
+    }
+  }
+]

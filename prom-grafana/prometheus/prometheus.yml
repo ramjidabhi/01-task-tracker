@@ -1,0 +1,175 @@
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+rule_files:
+- alert_rules.yml
+alerting:
+  alertmanagers:
+  - static_configs:
+    - targets:
+      - alertmanager:9093
+scrape_configs:
+- job_name: prometheus
+  static_configs:
+  - targets:
+    - localhost:9090
+- job_name: cadvisor
+  static_configs:
+  - targets:
+    - cadvisor:8080
+- job_name: file-sd-native
+  file_sd_configs:
+  - files:
+    - /etc/prometheus/targets/*.json
+    refresh_interval: 5s
+- job_name: file-sd-probes
+  metrics_path: /probe
+  params:
+    module:
+    - http_2xx
+  file_sd_configs:
+  - files:
+    - /etc/prometheus/probes/*.json
+    refresh_interval: 5s
+  relabel_configs:
+  - source_labels:
+    - __address__
+    target_label: __param_target
+  - source_labels:
+    - __param_target
+    target_label: instance
+  - target_label: __address__
+    replacement: blackbox-exporter:9115
+- job_name: blackbox-http
+  metrics_path: /probe
+  params:
+    module:
+    - http_2xx
+  static_configs:
+  - targets:
+    - http://host.docker.internal:5002/api/health
+    labels:
+      app: task-tracker
+      job: task-tracker
+  - targets:
+    - http://host.docker.internal:8084/api/products
+    labels:
+      app: inventory-tracker-java-mysql
+      job: inventory-tracker-java-mysql
+  - targets:
+    - http://host.docker.internal:5003/api/health
+    labels:
+      app: habit-tracker-go-postgresql
+      job: habit-tracker-go-postgresql
+  - targets:
+    - http://host.docker.internal:5002/api/health
+    labels:
+      app: work-tracker-nodejs-mongodb
+      job: work-tracker-nodejs-mongodb
+  - targets:
+    - http://host.docker.internal:8000/api/health
+    labels:
+      app: expense-tracker-python-sqlite
+      job: expense-tracker-python-sqlite
+  - targets:
+    - http://host.docker.internal:5007/api/health
+    labels:
+      app: contact-crm-php-mariadb
+      job: contact-crm-php-mariadb
+  - targets:
+    - http://host.docker.internal:5008/api/health
+    labels:
+      app: notes-workspace-csharp-mssql
+      job: notes-workspace-csharp-mssql
+  - targets:
+    - http://host.docker.internal:5009/api/health
+    labels:
+      app: incident-monitor-typescript-dynamodb
+      job: incident-monitor-typescript-dynamodb
+  - targets:
+    - http://host.docker.internal:8087/api/health
+    labels:
+      app: recipe-graph-kotlin-neo4j
+      job: recipe-graph-kotlin-neo4j
+  relabel_configs:
+  - source_labels:
+    - __address__
+    target_label: __param_target
+  - source_labels:
+    - __param_target
+    target_label: instance
+  - target_label: __address__
+    replacement: blackbox-exporter:9115
+- job_name: expense-tracker
+  metrics_path: /metrics
+  static_configs:
+  - targets:
+    - host.docker.internal:8000
+    labels:
+      app: expense-tracker-python-sqlite
+      language: python
+      database: sqlite
+- job_name: work-tracker-nodejs-mongodb
+  metrics_path: /metrics
+  static_configs:
+  - targets:
+    - host.docker.internal:5002
+    labels:
+      app: work-tracker-nodejs-mongodb
+      language: node.js
+      database: mongodb
+- job_name: habit-tracker-go-postgresql
+  metrics_path: /metrics
+  static_configs:
+  - targets:
+    - host.docker.internal:5003
+    labels:
+      app: habit-tracker-go-postgresql
+      language: go
+      database: postgresql
+- job_name: link-vault-rust-redis
+  metrics_path: /metrics
+  static_configs:
+  - targets:
+    - host.docker.internal:5005
+    labels:
+      app: link-vault-rust-redis
+      language: rust
+      database: redis
+- job_name: fitness-log-ruby-cassandra
+  metrics_path: /metrics
+  static_configs:
+  - targets:
+    - host.docker.internal:5008
+    labels:
+      app: fitness-log-ruby-cassandra
+      language: ruby
+      database: cassandra
+- job_name: studentrecord-app
+  metrics_path: /metrics
+  static_configs:
+  - targets:
+    - host.docker.internal:5000
+    labels:
+      app: studentrecord-app
+      language: python
+      database: sqlite
+- job_name: cyber-viper-app
+  metrics_path: /metrics
+  static_configs:
+  - targets:
+    - host.docker.internal:8001
+    labels:
+      app: demo_game
+      language: python
+      database: sqlite
+- job_name: expense-tracker-python-sqlite
+  scrape_interval: 10s
+  metrics_path: /metrics
+  static_configs:
+  - targets:
+    - host.docker.internal:8000
+    labels:
+      app: expense-tracker-python-sqlite
+      language: python
+      database: sqlite

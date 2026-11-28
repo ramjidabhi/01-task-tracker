@@ -1,0 +1,10 @@
+{
+  "generator": "Universal Monitoring Engine v3.0",
+  "project": "01-task-tracker",
+  "files": [
+    "prometheus/prometheus.yml",
+    "grafana/provisioning/datasources/datasource.yml",
+    "grafana/provisioning/dashboards/dashboard.yml",
+    "grafana/provisioning/dashboards/universal-app-dashboard.json"
+  ]
+}
