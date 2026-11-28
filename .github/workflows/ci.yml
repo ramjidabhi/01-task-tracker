@@ -1,0 +1,101 @@
+﻿name: Task Tracker - Docker CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-build-and-test:
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+
+      # 1. Download repository source code
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # 2. Check Python syntax
+      - name: Validate Python syntax
+        run: |
+          python -m py_compile main.py monitoring.py
+
+      # 3. Build Docker image
+      - name: Build Task Tracker Docker image
+        run: |
+          docker build --pull -t task-tracker-ci:${{ github.sha }} .
+
+      # 4. Start application container
+      - name: Start application container
+        run: |
+          docker run -d \
+            --name task-tracker-ci \
+            -p 8001:8001 \
+            -e DB_PATH=/tmp/tasks-ci.db \
+            task-tracker-ci:${{ github.sha }}
+
+      # 5. Wait for application health
+      - name: Wait for API health
+        run: |
+          set -euo pipefail
+
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent \
+              http://127.0.0.1:8001/api/health; then
+              echo "API is healthy"
+              exit 0
+            fi
+
+            sleep 2
+          done
+
+          echo "Application did not become healthy"
+          docker logs task-tracker-ci
+          exit 1
+
+      # 6. Test application endpoints
+      - name: Test API endpoints
+        run: |
+          set -euo pipefail
+
+          curl --fail --silent --show-error \
+            http://127.0.0.1:8001/api/health
+
+          curl --fail --silent --show-error \
+            http://127.0.0.1:8001/docs -o /dev/null
+
+          curl --fail --silent --show-error \
+            http://127.0.0.1:8001/openapi.json \
+            -o openapi.json
+
+          python -c "import json; d=json.load(open('openapi.json')); assert '/api/tasks' in d['paths'], 'Tasks API route missing'; print('API routes validated')"
+
+      # 7. Test Prometheus metrics endpoint
+      - name: Test metrics endpoint
+        run: |
+          set -euo pipefail
+
+          curl --fail --silent --show-error \
+            http://127.0.0.1:8001/metrics \
+            -o metrics.txt
+
+          test -s metrics.txt
+
+          echo "Metrics endpoint is responding"
+          head -n 12 metrics.txt
+
+      # 8. Display logs
+      - name: Show application logs
+        if: always()
+        run: |
+          docker logs task-tracker-ci || true
+
+      # 9. Cleanup
+      - name: Stop test container
+        if: always()
+        run: |
+          docker rm -f task-tracker-ci || true
